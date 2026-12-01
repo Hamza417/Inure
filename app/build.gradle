@@ -54,8 +54,8 @@ android {
         applicationId "app.simple.inure"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 10732
-        versionName "build107.3.2"
+        versionCode 10733
+        versionName "build107.3.3"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
