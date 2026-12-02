@@ -1,3 +1,11 @@
-Refer to Change Logs under About section of the app to get the detailed list of all changes in this version.
+Improvements
+• Much faster data loading with lightweight direct loading for usage stats.
 
-Feel free to join app's Telegram channel for future development updates: https://t.me/inure_app_manager
+Translations
+• Added complete Ukrainian translations.
+
+Bug Fixes
+• Fixed empty Home panel caused by a Quick Apps database issue.
+• Fixed Batch move-to-top selection logic.
+• Fixed duplicate VirusTotal results appearing in the UI.
+• Fixed AudioPlayer crashes caused by inconsistent data state.
