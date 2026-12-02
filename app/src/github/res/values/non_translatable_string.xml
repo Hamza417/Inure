@@ -4,10 +4,13 @@
     <string name="debloat_help" translatable="false">https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/wiki/FAQ</string>
     <string name="gumroad_key_desc" translatable="false">If you\'ve acquired a license key from GumRoad, you can unlock the full version without using the Unlocker.</string>
     <string name="gumroad_link" translatable="false">"https://hamza417.gumroad.com/l/inure_unlocker"</string>
+    <string name="gumroad_bundle_link" translatable="false">"https://hamza417.gumroad.com/l/inure_felicity"</string>
     <string name="gumroad" translatable="false">GumRoad</string>
     <string name="kofi" translatable="false">Ko-fi</string>
     <string name="fdroid" translatable="false">F-Droid</string>
     <string name="izzyondroid" translatable="false">IzzyOnDroid</string>
     <string name="github_link" translatable="false"><![CDATA[https://github.com/sponsors/Hamza417/sponsorships?sponsor=Hamza417&tier_id=262253]]></string>
     <string name="kofi_link" translatable="false">https://ko-fi.com/s/c1f0cb960f</string>
+    <string name="felicity_inure_bundle" translatable="false">Felicity &amp; Inure Bundle</string>
+    <string name="felicity_inure_bundle_summary" translatable="false">Get 20% discount on purchasing Felicity Music Player &amp; Inure App Manager together.</string>
 </resources>

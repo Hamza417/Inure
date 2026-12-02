@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider
 import app.simple.inure.R
 import app.simple.inure.decorations.corners.DynamicCornerEditText
 import app.simple.inure.decorations.corners.DynamicCornerLinearLayout
+import app.simple.inure.decorations.ripple.DynamicRippleLinearLayout
 import app.simple.inure.decorations.ripple.DynamicRippleTextView
 import app.simple.inure.decorations.typeface.TypeFaceTextView
 import app.simple.inure.extensions.fragments.ScopedBottomSheetFragment
@@ -34,13 +35,14 @@ class Purchase : ScopedBottomSheetFragment() {
     private lateinit var info: TypeFaceTextView
     private lateinit var playStore: DynamicRippleTextView
     private lateinit var gumroad: DynamicRippleTextView
+    private lateinit var gumroadBundle: DynamicRippleLinearLayout
     private lateinit var github: DynamicRippleTextView
     private lateinit var kofi: DynamicRippleTextView
 
     private var gumroadLicenceAuthenticatorViewModel: GumroadLicenceAuthenticatorViewModel? = null
     private var inputFilter: InputFilter? = null
 
-    var pattern = "0123456789ABCDEF-" // The pattern for the licence key
+    var pattern = "0123456789ABCDEF-" // The pattern for the license key
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.dialog_purchase, container, false)
@@ -50,6 +52,7 @@ class Purchase : ScopedBottomSheetFragment() {
         info = view.findViewById(R.id.info)
         playStore = view.findViewById(R.id.play_store)
         gumroad = view.findViewById(R.id.gumroad)
+        gumroadBundle = view.findViewById(R.id.gumroad_bundle)
         github = view.findViewById(R.id.github)
         kofi = view.findViewById(R.id.kofi)
         close = view.findViewById(R.id.close)
@@ -73,6 +76,10 @@ class Purchase : ScopedBottomSheetFragment() {
         gumroad.setOnClickListener {
             // Open GumRoad link in Browser
             getString(R.string.gumroad_link).asUri().openInBrowser(requireContext())
+        }
+
+        gumroadBundle.setOnClickListener {
+            getString(R.string.gumroad_bundle_link).asUri().openInBrowser(requireContext())
         }
 
         github.setOnClickListener {
