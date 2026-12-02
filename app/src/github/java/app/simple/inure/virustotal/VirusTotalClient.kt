@@ -58,7 +58,7 @@ class VirusTotalClient(private val apiKey: String) {
             val response = client.newCall(request).execute()
             response.use {
                 if (it.isSuccessful) {
-                    it.body?.string()?.let { json -> JSONObject(json) }
+                    it.body.string()?.let { json -> JSONObject(json) }
                 } else null
             }
         } catch (e: Exception) {
@@ -90,7 +90,7 @@ class VirusTotalClient(private val apiKey: String) {
                             close()
                             return@callbackFlow
                         }
-                        val json = it.body?.string()?.let { body -> JSONObject(body) }
+                        val json = it.body.string()?.let { body -> JSONObject(body) }
                         uploadEndpoint = json?.getString("data")
                             ?: run {
                                 trySend(VirusTotalResult.Error("Upload URL missing in response"))
@@ -133,7 +133,7 @@ class VirusTotalClient(private val apiKey: String) {
 
             val uploadResponse = client.newCall(uploadRequest).execute()
             uploadResponse.use {
-                val json = it.body?.string()?.let { body -> JSONObject(body) }
+                val json = it.body.string()?.let { body -> JSONObject(body) }
                 if (json != null) {
                     trySend(VirusTotalResult.Uploaded(json))
                 } else {
@@ -170,7 +170,7 @@ class VirusTotalClient(private val apiKey: String) {
             try {
                 val response = client.newCall(request).execute()
                 response.use {
-                    val body = it.body?.string()
+                    val body = it.body.string()
                     if (it.isSuccessful && body != null) {
                         val json = JSONObject(body)
                         val status = json.getJSONObject("data")
@@ -236,9 +236,10 @@ class VirusTotalClient(private val apiKey: String) {
 
                 var analysisCompleted = false
                 pollAnalysisResult(analysisId).collect { result ->
-                    emit(result)
                     if (result is VirusTotalResult.Success) {
                         analysisCompleted = true
+                    } else {
+                        emit(result)
                     }
                 }
 
