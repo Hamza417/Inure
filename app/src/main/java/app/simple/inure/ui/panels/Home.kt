@@ -38,7 +38,7 @@ import app.simple.inure.terminal.Term
 import app.simple.inure.util.AppUtils
 import app.simple.inure.util.ConditionUtils.invert
 import app.simple.inure.util.ConditionUtils.isZero
-import app.simple.inure.util.ViewUtils.invisible
+import app.simple.inure.util.ViewUtils.gone
 import app.simple.inure.util.ViewUtils.visible
 import app.simple.inure.utils.GooglePlayUtils.showAppReview
 import app.simple.inure.viewmodels.panels.HomeViewModel
@@ -235,7 +235,7 @@ class Home : ScopedFragment() {
 
         quickAppViewModel.getQuickApps().observe(viewLifecycleOwner) {
             if (it.size.isZero()) {
-                quickAppsRecyclerView.invisible(false)
+                quickAppsRecyclerView.gone(false)
             } else {
                 quickAppsRecyclerView.visible(false)
             }

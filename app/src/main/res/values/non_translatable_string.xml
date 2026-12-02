@@ -87,4 +87,5 @@
     <string name="uid" translatable="false">UID</string>
     <string name="oem" translatable="false">OEM</string>
     <string name="apex" translatable="false">Apex</string>
+    <string name="shared_prefs" translatable="false">Shared Preferences</string>
 </resources>
