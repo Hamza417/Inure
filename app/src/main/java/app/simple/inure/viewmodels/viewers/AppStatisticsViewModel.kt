@@ -3,7 +3,6 @@ package app.simple.inure.viewmodels.viewers
 import android.app.Application
 import android.app.usage.UsageEvents
 import android.content.pm.PackageInfo
-import androidx.collection.SparseArrayCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -57,39 +56,27 @@ class AppStatisticsViewModel(application: Application, private val packageInfo: 
         val events: UsageEvents = usageStatsManager.queryEvents(interval.startTime, interval.endTime)
         val event = UsageEvents.Event()
 
-        var startTime: Long
+        var startTime = 0L
         var endTime: Long
-        var skipNew = false
         var iteration = 0
 
         while (events.hasNextEvent()) {
-            if (!skipNew) events.getNextEvent(event)
+            events.getNextEvent(event)
 
-            var eventTime = event.timeStamp
+            if (packageInfo.packageName == event.packageName) {
+                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
+                    startTime = event.timeStamp
+                } else if (event.eventType == UsageEvents.Event.ACTIVITY_PAUSED) {
+                    if (startTime > 0L) {
+                        endTime = event.timeStamp
+                        val time = endTime - startTime + 1
+                        packageStats.appUsage?.add(AppUsageModel(startTime, time, endTime))
+                        packageStats.launchCount = iteration + 1
+                        packageStats.totalTimeUsed += time
+                        packageStats.lastUsageTime = endTime
 
-            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) { // App is visible (foreground)
-                startTime = eventTime
-
-                while (events.hasNextEvent()) {
-                    events.getNextEvent(event)
-                    eventTime = event.timeStamp
-
-                    if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
-                        skipNew = true
-                        break
-                    } else if (event.eventType == UsageEvents.Event.ACTIVITY_PAUSED) {
-                        endTime = eventTime
-                        skipNew = false
-                        if (packageInfo.packageName.equals(event.packageName)) {
-                            val time = endTime - startTime + 1
-                            packageStats.appUsage?.add(iteration, AppUsageModel(startTime, time, endTime))
-                            packageStats.launchCount = iteration.plus(1)
-                            packageStats.totalTimeUsed += time
-                            packageStats.lastUsageTime = endTime
-
-                            iteration++
-                        }
-                        break
+                        iteration++
+                        startTime = 0L
                     }
                 }
             }
@@ -102,24 +89,19 @@ class AppStatisticsViewModel(application: Application, private val packageInfo: 
     }
 
     private fun getDataUsage(packageStats: PackageStats) {
-        var mobileData = SparseArrayCompat<DataUsage>()
-        var wifiData = SparseArrayCompat<DataUsage>()
-
-        kotlin.runCatching {
-            mobileData = getMobileData(StatisticsPreferences.getInterval())
-        }
-        kotlin.runCatching {
-            wifiData = getWifiData(StatisticsPreferences.getInterval())
-        }
-
         val uid: Int = packageStats.packageInfo?.applicationInfo?.uid!!
 
-        if (mobileData.containsKey(uid)) {
-            packageStats.mobileData = mobileData[uid]
-        } else packageStats.mobileData = DataUsage.EMPTY
-        if (wifiData.containsKey(uid)) {
-            packageStats.wifiData = wifiData[uid]
-        } else packageStats.wifiData = DataUsage.EMPTY
+        kotlin.runCatching {
+            packageStats.mobileData = getMobileDataForUid(StatisticsPreferences.getInterval(), uid)
+        }.getOrElse {
+            packageStats.mobileData = DataUsage.EMPTY
+        }
+
+        kotlin.runCatching {
+            packageStats.wifiData = getWifiDataForUid(StatisticsPreferences.getInterval(), uid)
+        }.getOrElse {
+            packageStats.wifiData = DataUsage.EMPTY
+        }
     }
 
     @Suppress("unused")

@@ -3,7 +3,6 @@ package app.simple.inure.viewmodels.viewers
 import android.app.Application
 import android.app.usage.UsageEvents
 import android.content.pm.PackageInfo
-import androidx.collection.SparseArrayCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -83,39 +82,27 @@ class AppStatisticsGraphViewModel(application: Application, private val packageI
         val events: UsageEvents = usageStatsManager.queryEvents(interval.startTime, interval.endTime)
         val event = UsageEvents.Event()
 
-        var startTime: Long
+        var startTime = 0L
         var endTime: Long
-        var skipNew = false
         var iteration = 0
 
         while (events.hasNextEvent()) {
-            if (!skipNew) events.getNextEvent(event)
+            events.getNextEvent(event)
 
-            var eventTime = event.timeStamp
+            if (packageInfo.packageName == event.packageName) {
+                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
+                    startTime = event.timeStamp
+                } else if (event.eventType == UsageEvents.Event.ACTIVITY_PAUSED) {
+                    if (startTime > 0L) {
+                        endTime = event.timeStamp
+                        val time = endTime - startTime + 1
+                        packageStats.appUsage?.add(AppUsageModel(startTime, time, endTime))
+                        packageStats.launchCount = iteration + 1
+                        packageStats.totalTimeUsed += time
+                        packageStats.lastUsageTime = endTime
 
-            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) { // App is visible (foreground)
-                startTime = eventTime
-
-                while (events.hasNextEvent()) {
-                    events.getNextEvent(event)
-                    eventTime = event.timeStamp
-
-                    if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
-                        skipNew = true
-                        break
-                    } else if (event.eventType == UsageEvents.Event.ACTIVITY_PAUSED) {
-                        endTime = eventTime
-                        skipNew = false
-                        if (packageInfo.packageName == event.packageName) {
-                            val time = endTime - startTime + 1
-                            packageStats.appUsage?.add(iteration, AppUsageModel(startTime, time, endTime))
-                            packageStats.launchCount = iteration.plus(1)
-                            packageStats.totalTimeUsed += time
-                            packageStats.lastUsageTime = endTime
-
-                            iteration++
-                        }
-                        break
+                        iteration++
+                        startTime = 0L
                     }
                 }
             }
@@ -128,27 +115,17 @@ class AppStatisticsGraphViewModel(application: Application, private val packageI
     }
 
     private fun getDataUsage(packageStats: PackageStats) {
-        var mobileData = SparseArrayCompat<DataUsage>()
-        var wifiData = SparseArrayCompat<DataUsage>()
-
-        kotlin.runCatching {
-            mobileData = getMobileData(StatisticsPreferences.getInterval())
-        }
-        kotlin.runCatching {
-            wifiData = getWifiData(StatisticsPreferences.getInterval())
-        }
-
         val uid: Int = packageStats.packageInfo?.applicationInfo?.uid!!
 
-        if (mobileData.containsKey(uid)) {
-            packageStats.mobileData = mobileData[uid]
-        } else {
+        kotlin.runCatching {
+            packageStats.mobileData = getMobileDataForUid(StatisticsPreferences.getInterval(), uid)
+        }.getOrElse {
             packageStats.mobileData = DataUsage.EMPTY
         }
 
-        if (wifiData.containsKey(uid)) {
-            packageStats.wifiData = wifiData[uid]
-        } else {
+        kotlin.runCatching {
+            packageStats.wifiData = getWifiDataForUid(StatisticsPreferences.getInterval(), uid)
+        }.getOrElse {
             packageStats.wifiData = DataUsage.EMPTY
         }
     }
@@ -184,18 +161,18 @@ class AppStatisticsGraphViewModel(application: Application, private val packageI
             }
 
             // Flip values of bar entries
-            for (index in 0 until barEntries.size) {
+            for ((index, element) in barEntries.withIndex()) {
                 // Flip x value of bar entry
-                barEntries[index].x = (barEntries.size.minus(1) - index).toFloat()
+                element.x = (barEntries.size.minus(1) - index).toFloat()
 
                 // Flip data of bar entry
                 // barEntries[index].data = copy[barEntries[index].x.toInt()].data
             }
 
             // Replace empty bar entries with empty bar entry
-            for (index in 0 until barEntries.size) {
-                if (barEntries[index].y == 0f) {
-                    barEntries[index] = BarEntry(barEntries[index].x, 0f, getString(R.string.not_available))
+            for ((index, element) in barEntries.withIndex()) {
+                if (element.y == 0f) {
+                    barEntries[index] = BarEntry(element.x, 0f, getString(R.string.not_available))
                 }
             }
 
@@ -222,7 +199,7 @@ class AppStatisticsGraphViewModel(application: Application, private val packageI
                     val pieEntry = PieEntry(pieEntries[numberOfDays].value + it.startTime, getDayString(it.date.toLocalDate()))
                     pieEntries.remove(pieEntries[numberOfDays])
                     pieEntries.add(numberOfDays, pieEntry)
-                } catch (e: java.lang.IndexOutOfBoundsException) {
+                } catch (_: java.lang.IndexOutOfBoundsException) {
                     try {
                         pieEntries.add(numberOfDays, PieEntry(it.startTime.toFloat(), getDayString(it.date.toLocalDate())))
                     } catch (e: IndexOutOfBoundsException) {
@@ -236,8 +213,8 @@ class AppStatisticsGraphViewModel(application: Application, private val packageI
             }
 
             // Replace empty pie entries with empty pie entry
-            for (index in 0 until pieEntries.size) {
-                if (pieEntries[index].value == 0f) {
+            for ((index, element) in pieEntries.withIndex()) {
+                if (element.value == 0f) {
                     pieEntries[index] = PieEntry(0f, "")
                 }
             }

@@ -18,7 +18,8 @@ import androidx.collection.SparseArrayCompat
 import app.simple.inure.models.DataUsage
 import app.simple.inure.util.PermissionUtils
 import app.simple.inure.util.UsageInterval
-import java.util.*
+import java.util.Collections
+import java.util.Objects
 
 open class UsageStatsViewModel(application: Application) : PackageUtilsViewModel(application) {
 
@@ -38,6 +39,35 @@ open class UsageStatsViewModel(application: Application) : PackageUtilsViewModel
 
     protected fun getWifiData(@UsageInterval.IntervalType intervalType: Int): SparseArrayCompat<DataUsage> {
         return getDataUsageForNetwork(NetworkCapabilities.TRANSPORT_WIFI, intervalType)
+    }
+
+    protected fun getMobileDataForUid(@UsageInterval.IntervalType intervalType: Int, uid: Int): DataUsage {
+        return getDataUsageForNetworkAndUid(NetworkCapabilities.TRANSPORT_CELLULAR, intervalType, uid)
+    }
+
+    protected fun getWifiDataForUid(@UsageInterval.IntervalType intervalType: Int, uid: Int): DataUsage {
+        return getDataUsageForNetworkAndUid(NetworkCapabilities.TRANSPORT_WIFI, intervalType, uid)
+    }
+
+    private fun getDataUsageForNetworkAndUid(@Transport networkType: Int, @UsageInterval.IntervalType intervalType: Int, uid: Int): DataUsage {
+        var tx = 0L
+        var rx = 0L
+        val range: UsageInterval.UsageInterval = UsageInterval.getTimeInterval(intervalType)
+        try {
+            val bucket = NetworkStats.Bucket()
+            networkStatsManager.queryDetailsForUid(networkType, null, range.startTime, range.endTime, uid).use { networkStats ->
+                if (networkStats != null) {
+                    while (networkStats.hasNextBucket()) {
+                        networkStats.getNextBucket(bucket)
+                        tx += bucket.txBytes
+                        rx += bucket.rxBytes
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return DataUsage(tx, rx)
     }
 
     private fun getDataUsageForNetwork(@Transport networkType: Int, @UsageInterval.IntervalType intervalType: Int): SparseArrayCompat<DataUsage> {
