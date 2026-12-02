@@ -66,7 +66,7 @@ class AdapterBatch(var apps: ArrayList<BatchPackageInfo>, var headerEnabled: Boo
         val position = if (headerEnabled) position_ - 1 else position_
 
         if (holder is Holder) {
-            holder.icon.transitionName = "app_$position"
+            holder.icon.transitionName = apps[position].packageInfo.packageName
             holder.icon.loadAppIcon(apps[position].packageInfo.packageName,
                                     apps[position].packageInfo.safeApplicationInfo.enabled,
                                     apps[position].packageInfo.safeApplicationInfo.sourceDir.toFileOrNull())
@@ -83,46 +83,47 @@ class AdapterBatch(var apps: ArrayList<BatchPackageInfo>, var headerEnabled: Boo
             }
 
             holder.checkBox.setOnCheckedChangeListener { isChecked ->
-                apps[position].isSelected = isChecked
-                apps[position].dateSelected = if (isChecked) System.currentTimeMillis() else -1
-                adapterCallbacks?.onBatchChanged(apps[position])
+                val currentPosition = if (headerEnabled) holder.bindingAdapterPosition - 1 else holder.bindingAdapterPosition
+                if (currentPosition < 0 || currentPosition >= apps.size) return@setOnCheckedChangeListener
+
+                val currentApp = apps[currentPosition]
+                currentApp.isSelected = isChecked
+                currentApp.dateSelected = if (isChecked) System.currentTimeMillis() else -1
+                adapterCallbacks?.onBatchChanged(currentApp)
 
                 if (highlight) {
-                    holder.container.setDefaultBackground(apps[position].isSelected)
+                    holder.container.setDefaultBackground(currentApp.isSelected)
                 }
 
-                if (apps[position].isSelected) {
+                if (currentApp.isSelected) {
                     holder.date.text = holder.itemView.context.getString(
                             R.string.selected_on,
-                            DateUtils.formatDate(apps[position].dateSelected, pattern))
+                            DateUtils.formatDate(currentApp.dateSelected, pattern))
                 } else {
                     holder.date.setText(R.string.not_selected)
                 }
 
-                if (BatchPreferences.isSelectionOnTop() && isChecked) {
-                    if (headerEnabled) {
-                        val selectedApps: ArrayList<BatchPackageInfo> = apps.stream()
-                            .filter { it.isSelected }.collect(Collectors.toList()) as ArrayList<BatchPackageInfo>
-                        var index = 0
+                if (BatchPreferences.isSelectionOnTop()) {
+                    var destIndex = 0
 
+                    if (isChecked) {
+                        val selectedApps = apps.filter { it.isSelected }.toCollection(ArrayList())
                         selectedApps.getSortedList(BatchPreferences.getSortStyle(), BatchPreferences.isReverseSorting())
-
-                        for (i in selectedApps.indices) {
-                            if (selectedApps[i].packageInfo.packageName == apps[position].packageInfo.packageName) {
-                                index = i
-                                break
-                            }
-                        }
-
-                        apps.move(holder.bindingAdapterPosition.minus(1), index)
-                        notifyItemMoved(holder.bindingAdapterPosition, index.plus(1))
-                        notifyItemChanged(holder.bindingAdapterPosition)
-                        notifyItemChanged(index.plus(1))
-                        notifyItemRangeChanged(0, apps.size.plus(1))
+                        destIndex = selectedApps.indexOfFirst { it.packageInfo.packageName == currentApp.packageInfo.packageName }
                     } else {
-                        apps.move(holder.bindingAdapterPosition, 0)
-                        notifyItemMoved(holder.bindingAdapterPosition, 0)
-                        notifyItemRangeChanged(0, apps.size)
+                        val unselectedApps = apps.filter { !it.isSelected }.toCollection(ArrayList())
+                        unselectedApps.getSortedList(BatchPreferences.getSortStyle(), BatchPreferences.isReverseSorting())
+                        val unselectedIndex = unselectedApps.indexOfFirst { it.packageInfo.packageName == currentApp.packageInfo.packageName }
+                        destIndex = apps.count { it.isSelected } + unselectedIndex
+                    }
+
+                    if (destIndex != -1 && destIndex != currentPosition) {
+                        apps.move(currentPosition, destIndex)
+                        if (headerEnabled) {
+                            notifyItemMoved(currentPosition + 1, destIndex + 1)
+                        } else {
+                            notifyItemMoved(currentPosition, destIndex)
+                        }
                     }
                 }
 
@@ -257,17 +258,15 @@ class AdapterBatch(var apps: ArrayList<BatchPackageInfo>, var headerEnabled: Boo
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun moveSelectedItemsToTheTop() {
+        apps.getSortedList(BatchPreferences.getSortStyle(), BatchPreferences.isReverseSorting())
         if (BatchPreferences.isSelectionOnTop()) {
             apps.sortByDescending {
                 it.isSelected
             }
-        } else {
-            apps.sortBy {
-                it.packageInfo.safeApplicationInfo.name
-            }
         }
-        for (i in apps.indices) notifyItemChanged(i.plus(1))
+        notifyDataSetChanged()
     }
 
     fun updateSelectionsHighlights(highlight: Boolean) {
