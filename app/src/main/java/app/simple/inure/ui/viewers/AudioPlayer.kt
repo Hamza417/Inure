@@ -17,8 +17,9 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import android.widget.SeekBar
 import androidx.core.app.SharedElementCallback
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.get
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -100,7 +101,7 @@ class AudioPlayer : ScopedFragment() {
      */
     private var currentSeekPosition = 0
 
-    private val musicViewModel: MusicViewModel by viewModels()
+    private val musicViewModel: MusicViewModel by activityViewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = if (DevelopmentPreferences.get(DevelopmentPreferences.USE_ALTERNATE_AUDIO_PLAYER_INTERFACE)) {
@@ -169,26 +170,22 @@ class AudioPlayer : ScopedFragment() {
 
         if (requireArguments().getBoolean(BundleConstants.FROM_SEARCH)) {
             musicViewModel.getSearched().observe(viewLifecycleOwner) {
+                if (it.isNullOrEmpty()) {
+                    startPostponedEnterTransition()
+                    return@observe
+                }
                 audioModels = it
                 artPager.adapter = AlbumArtAdapter(audioModels!!)
                 artPager.setCurrentItem(requireArguments().getInt(BundleConstants.POSITION, 0), false)
+                (view.parent as? ViewGroup)?.doOnPreDraw {
+                    startPostponedEnterTransition()
+                }
 
                 (artPager.adapter as AlbumArtAdapter).onAlbumArtClicked = { _, _ ->
                     audioServicePager?.changePlayerState()
                 }
 
-                /**
-                 * This will break the transition for some reason, start the animation without
-                 * any callback
-                 */
-                //                (view.parent as? ViewGroup)?.doOnPreDraw {
-                //                    startPostponedEnterTransition()
-                //                }
-
-                /**
-                 * Like this, it works fine here
-                 */
-                startPostponedEnterTransition()
+                // Transition handles here
 
                 setMetaData(artPager.currentItem)
 
@@ -202,26 +199,22 @@ class AudioPlayer : ScopedFragment() {
             }
         } else {
             musicViewModel.getSongs().observe(viewLifecycleOwner) {
+                if (it.isNullOrEmpty()) {
+                    startPostponedEnterTransition()
+                    return@observe
+                }
                 audioModels = it
                 artPager.adapter = AlbumArtAdapter(audioModels!!)
                 artPager.setCurrentItem(requireArguments().getInt(BundleConstants.POSITION, 0), false)
+                (view.parent as? ViewGroup)?.doOnPreDraw {
+                    startPostponedEnterTransition()
+                }
 
                 (artPager.adapter as AlbumArtAdapter).onAlbumArtClicked = { _, _ ->
                     audioServicePager?.changePlayerState()
                 }
 
-                /**
-                 * This will break the transition for some reason, start the animation without
-                 * any callback
-                 */
-                //                (view.parent as? ViewGroup)?.doOnPreDraw {
-                //                    startPostponedEnterTransition()
-                //                }
-
-                /**
-                 * Like this, it works fine here
-                 */
-                startPostponedEnterTransition()
+                // Transition handles here
                 setMetaData(artPager.currentItem)
 
                 viewPagerCallback?.let { it1 -> artPager.registerOnPageChangeCallback(it1) }
@@ -241,7 +234,9 @@ class AudioPlayer : ScopedFragment() {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
                 serviceBound = true
                 audioServicePager = (service as AudioServicePager.AudioBinder).getService()
-                audioServicePager?.setAudioPlayerProps(audioModels!!, artPager.currentItem)
+                audioModels?.let {
+                    audioServicePager?.setAudioPlayerProps(it, artPager.currentItem)
+                }
                 audioServicePager?.setCurrentPosition(artPager.currentItem)
             }
 
@@ -280,30 +275,34 @@ class AudioPlayer : ScopedFragment() {
                         buttonStatus(false)
                     }
                     ServiceConstants.actionNextPager -> {
-                        withInvertedBooleanScope(shouldSwitch) {
+                        audioModels?.let {
+                            withInvertedBooleanScope(shouldSwitch) {
+                                currentSeekPosition = 0
+                                viewPagerCallback?.let { artPager.unregisterOnPageChangeCallback(it) }
+                                if (artPager.currentItem < it.size - 1) {
+                                    artPager.setCurrentItem(artPager.currentItem + 1, true)
+                                } else {
+                                    artPager.setCurrentItem(0, true)
+                                }
+
+                                setMetaData(artPager.currentItem)
+                                artPager.registerOnPageChangeCallback(viewPagerCallback!!)
+                            }
+                        }
+                    }
+                    ServiceConstants.actionPreviousPager -> {
+                        audioModels?.let {
                             currentSeekPosition = 0
                             viewPagerCallback?.let { artPager.unregisterOnPageChangeCallback(it) }
-                            if (artPager.currentItem < audioModels!!.size - 1) {
-                                artPager.setCurrentItem(artPager.currentItem + 1, true)
+                            if (artPager.currentItem > 0) {
+                                artPager.setCurrentItem(artPager.currentItem - 1, true)
                             } else {
-                                artPager.setCurrentItem(0, true)
+                                artPager.setCurrentItem(it.size - 1, true)
                             }
 
                             setMetaData(artPager.currentItem)
                             artPager.registerOnPageChangeCallback(viewPagerCallback!!)
                         }
-                    }
-                    ServiceConstants.actionPreviousPager -> {
-                        currentSeekPosition = 0
-                        viewPagerCallback?.let { artPager.unregisterOnPageChangeCallback(it) }
-                        if (artPager.currentItem > 0) {
-                            artPager.setCurrentItem(artPager.currentItem - 1, true)
-                        } else {
-                            artPager.setCurrentItem(audioModels!!.size - 1, true)
-                        }
-
-                        setMetaData(artPager.currentItem)
-                        artPager.registerOnPageChangeCallback(viewPagerCallback!!)
                     }
                     ServiceConstants.actionBufferingPager -> {
                         seekBar.updateSecondaryProgress(intent.extras?.getInt(IntentHelper.INT_EXTRA)!!)
@@ -357,18 +356,22 @@ class AudioPlayer : ScopedFragment() {
         }
 
         next.setOnClickListener {
-            if (artPager.currentItem < audioModels!!.size - 1) {
-                artPager.setCurrentItem(artPager.currentItem + 1, true)
-            } else {
-                artPager.setCurrentItem(0, true)
+            audioModels?.let {
+                if (artPager.currentItem < it.size - 1) {
+                    artPager.setCurrentItem(artPager.currentItem + 1, true)
+                } else {
+                    artPager.setCurrentItem(0, true)
+                }
             }
         }
 
         previous.setOnClickListener {
-            if (artPager.currentItem > 0) {
-                artPager.setCurrentItem(artPager.currentItem - 1, true)
-            } else {
-                artPager.setCurrentItem(audioModels!!.size - 1, true)
+            audioModels?.let {
+                if (artPager.currentItem > 0) {
+                    artPager.setCurrentItem(artPager.currentItem - 1, true)
+                } else {
+                    artPager.setCurrentItem(it.size - 1, true)
+                }
             }
         }
 
@@ -388,28 +391,29 @@ class AudioPlayer : ScopedFragment() {
 
     @SuppressLint("SetTextI18n")
     private fun setMetaData(position: Int) {
+        val models = audioModels ?: return
         if (requireArguments().getInt(BundleConstants.POSITION) < position) {
-            title.setTextWithSlideAnimation(audioModels!![position].title, 250L, ViewUtils.LEFT, 0L)
-            artist.setTextWithSlideAnimation(audioModels!![position].artists, 250L, ViewUtils.LEFT, 50L)
-            album.setTextWithSlideAnimation(audioModels!![position].album, 250L, ViewUtils.LEFT, 100L)
+            title.setTextWithSlideAnimation(models[position].title, 250L, ViewUtils.LEFT, 0L)
+            artist.setTextWithSlideAnimation(models[position].artists, 250L, ViewUtils.LEFT, 50L)
+            album.setTextWithSlideAnimation(models[position].album, 250L, ViewUtils.LEFT, 100L)
             fileInfo.setTextWithSlideAnimation(getString(
                     R.string.audio_file_info,
-                    "." + audioModels!![position].path?.substringAfterLast("."),
-                    audioModels!![position].bitrate.toBitrate(),
-                    audioModels!![position].mimeType), 250L, ViewUtils.LEFT, 150L)
+                    "." + models[position].path?.substringAfterLast("."),
+                    models[position].bitrate.toBitrate(),
+                    models[position].mimeType), 250L, ViewUtils.LEFT, 150L)
         } else {
-            title.setTextWithSlideAnimation(audioModels!![position].title, 250L, ViewUtils.RIGHT, 0L)
-            artist.setTextWithSlideAnimation(audioModels!![position].artists, 250L, ViewUtils.RIGHT, 50L)
-            album.setTextWithSlideAnimation(audioModels!![position].album, 250L, ViewUtils.RIGHT, 100L)
+            title.setTextWithSlideAnimation(models[position].title, 250L, ViewUtils.RIGHT, 0L)
+            artist.setTextWithSlideAnimation(models[position].artists, 250L, ViewUtils.RIGHT, 50L)
+            album.setTextWithSlideAnimation(models[position].album, 250L, ViewUtils.RIGHT, 100L)
             fileInfo.setTextWithSlideAnimation(getString(
                     R.string.audio_file_info,
-                    "." + audioModels!![position].path?.substringAfterLast("."),
-                    audioModels!![position].bitrate.toBitrate(),
-                    audioModels!![position].mimeType), 250L, ViewUtils.RIGHT, 150L)
+                    "." + models[position].path?.substringAfterLast("."),
+                    models[position].bitrate.toBitrate(),
+                    models[position].mimeType), 250L, ViewUtils.RIGHT, 150L)
         }
 
         setLrc()
-        number.text = "${(position + 1)}/${audioModels!!.size}"
+        number.text = "${(position + 1)}/${models.size}"
         requireArguments().putInt(BundleConstants.POSITION, position)
     }
 
@@ -422,29 +426,31 @@ class AudioPlayer : ScopedFragment() {
     }
 
     private fun setLrc() {
-        lifecycleScope.launch {
-            with(File(audioModels!![artPager.currentItem].path.replaceAfterLast(".", "lrc"))) {
-                if (exists()) {
-                    lrcView.setLrcData(LrcHelper.parseLrcFromFile(this))
-                    delay(1000)
-                    lrcView.animate()
-                        .alpha(1F)
-                        .setInterpolator(AccelerateInterpolator())
-                        .setDuration(resources.getInteger(R.integer.animation_duration).toLong())
-                        .withStartAction {
-                            lrcView.visibility = View.VISIBLE
-                        }
-                        .start()
-                } else {
-                    delay(1000)
-                    lrcView.animate()
-                        .alpha(0F)
-                        .setInterpolator(AccelerateInterpolator())
-                        .setDuration(resources.getInteger(R.integer.animation_duration).toLong())
-                        .withEndAction {
-                            lrcView.visibility = View.INVISIBLE
-                        }
-                        .start()
+        audioModels?.let { models ->
+            lifecycleScope.launch {
+                with(File(models[artPager.currentItem].path.replaceAfterLast(".", "lrc"))) {
+                    if (exists()) {
+                        lrcView.setLrcData(LrcHelper.parseLrcFromFile(this))
+                        delay(1000)
+                        lrcView.animate()
+                            .alpha(1F)
+                            .setInterpolator(AccelerateInterpolator())
+                            .setDuration(resources.getInteger(R.integer.animation_duration).toLong())
+                            .withStartAction {
+                                lrcView.visibility = View.VISIBLE
+                            }
+                            .start()
+                    } else {
+                        delay(1000)
+                        lrcView.animate()
+                            .alpha(0F)
+                            .setInterpolator(AccelerateInterpolator())
+                            .setDuration(resources.getInteger(R.integer.animation_duration).toLong())
+                            .withEndAction {
+                                lrcView.visibility = View.INVISIBLE
+                            }
+                            .start()
+                    }
                 }
             }
         }
