@@ -70,14 +70,18 @@ public class ThemeLinearProgressIndicator extends LinearProgressIndicator implem
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        app.simple.inure.preferences.SharedPreferences.INSTANCE.registerSharedPreferencesListener(this);
+        if (!isInEditMode()) {
+            app.simple.inure.preferences.SharedPreferences.INSTANCE.registerSharedPreferencesListener(this);
+        }
         ThemeManager.INSTANCE.addListener(this);
     }
     
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        app.simple.inure.preferences.SharedPreferences.INSTANCE.unregisterSharedPreferenceChangeListener(this);
+        if (!isInEditMode()) {
+            app.simple.inure.preferences.SharedPreferences.INSTANCE.unregisterSharedPreferenceChangeListener(this);
+        }
         ThemeManager.INSTANCE.removeListener(this);
     }
 }

@@ -17,6 +17,7 @@ import app.simple.inure.models.Tracker
 import app.simple.inure.preferences.ConfigurationPreferences
 import app.simple.inure.ui.subviewers.TrackerInfo
 import app.simple.inure.util.ParcelUtils.serializable
+import app.simple.inure.util.ViewUtils.visible
 import app.simple.inure.viewmodels.installer.InstallerTrackersViewModel
 import java.io.File
 
@@ -24,6 +25,7 @@ class Trackers : InstallerLoaderScopedFragment() {
 
     private lateinit var recyclerView: CustomVerticalRecyclerView
     private lateinit var rootWarning: TypeFaceTextView
+    private lateinit var noTrackersFound: TypeFaceTextView
 
     private lateinit var installerTrackersViewModel: InstallerTrackersViewModel
 
@@ -32,6 +34,7 @@ class Trackers : InstallerLoaderScopedFragment() {
 
         recyclerView = view.findViewById(R.id.recycler_view)
         rootWarning = view.findViewById(R.id.tracker_root_warning)
+        noTrackersFound = view.findViewById(R.id.no_trackers_found)
 
         val file: File? = requireArguments().serializable(BundleConstants.FILE)
         val installerViewModelFactory = InstallerViewModelFactory(null, file)
@@ -51,6 +54,16 @@ class Trackers : InstallerLoaderScopedFragment() {
 
         installerTrackersViewModel.getTrackers().observe(viewLifecycleOwner) { trackers ->
             onLoadingFinished()
+
+            if (trackers.isEmpty()) {
+                noTrackersFound.visible(true)
+                recyclerView.visibility = View.GONE
+                return@observe
+            } else {
+                noTrackersFound.visibility = View.GONE
+                recyclerView.visibility = View.VISIBLE
+            }
+
             val adapterTrackers = AdapterTrackers(trackers, "")
 
             adapterTrackers.setOnTrackersClickListener(object : AdapterTrackers.TrackersCallbacks {
