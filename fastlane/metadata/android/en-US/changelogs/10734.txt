@@ -1,0 +1,7 @@
+User Interface:
+• Added "No Trackers Found" info in the Trackers panel (Installer)
+• Added a Copy button in Manifest (Installer)
+• Added SHA256 hash for base APK in the Information panel
+
+Improvements:
+• Upload full split APK files to VirusTotal in both Installer and App Page
