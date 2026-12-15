@@ -199,7 +199,7 @@ class InstallerViewModel(application: Application, private val uri: Uri?, val fi
 
     private fun signatureCheck(packageInfo: PackageInfo) {
         kotlin.runCatching {
-            val certificates: Array<X509Certificate>? = APKCertificateUtils(file, packageInfo.packageName, applicationContext()).x509Certificates
+            val certificates: Array<X509Certificate>? = APKCertificateUtils(file, null, applicationContext()).x509Certificates
             val existingSignatures = APKCertificateUtils(null, packageInfo.packageName, applicationContext()).x509Certificates
 
             outerLoop@ for (cert in certificates!!) {
