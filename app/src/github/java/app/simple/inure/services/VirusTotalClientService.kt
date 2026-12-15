@@ -38,6 +38,11 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.util.zip.Deflater
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 class VirusTotalClientService : Service() {
 
@@ -139,9 +144,9 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val sourceDir = packageInfo.safeApplicationInfo.sourceDir ?: throw NullPointerException("sourceDir is null")
+                val targetFile = getTargetFileForScan(packageInfo).absolutePath
 
-                VirusTotalClient.getInstance().onlyScanFile(sourceDir).collect { response ->
+                VirusTotalClient.getInstance().onlyScanFile(targetFile).collect { response ->
                     when (response) {
                         is VirusTotalResult.Error -> {
                             _failedFlow.emit(response)
@@ -215,9 +220,9 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val sourceDir = packageInfo.safeApplicationInfo.sourceDir ?: throw NullPointerException("sourceDir is null")
+                val targetFile = getTargetFileForScan(packageInfo).absolutePath
 
-                VirusTotalClient.getInstance().scanFile(sourceDir).collect { response ->
+                VirusTotalClient.getInstance().scanFile(targetFile).collect { response ->
                     when (response) {
                         is VirusTotalResult.Error -> {
                             _failedFlow.emit(response)
@@ -301,6 +306,58 @@ class VirusTotalClientService : Service() {
                 }
             }
         }
+    }
+
+    private fun getTargetFileForScan(packageInfo: PackageInfo): File {
+        val baseApk = File(packageInfo.safeApplicationInfo.sourceDir
+                               ?: throw NullPointerException("sourceDir is null"))
+        val splitDirs = packageInfo.safeApplicationInfo.splitSourceDirs
+
+        if (splitDirs.isNullOrEmpty()) {
+            return baseApk
+        }
+
+        // Try to find original archive (installer scenario)
+        val parentDir = baseApk.parentFile
+        if (parentDir != null) {
+            val possibleExtensions = arrayOf(".zip", ".apks", ".apkm", ".xapk")
+            val originalArchive = possibleExtensions.map {
+                File(parentDir.absolutePath + it)
+            }.firstOrNull { it.exists() }
+            if (originalArchive != null) {
+                Log.d(TAG, "Found original archive for split APKs: ${originalArchive.absolutePath}")
+                return originalArchive
+            }
+        }
+
+        // Create deterministic zip for installed split APKs
+        val destZip = File(applicationContext.cacheDir,
+                           "vt_cache/${packageInfo.packageName}_${packageInfo.lastUpdateTime}.apks")
+        if (destZip.exists()) {
+            Log.d(TAG, "Using cached deterministic zip: ${destZip.absolutePath}")
+            return destZip
+        }
+
+        Log.d(TAG, "Creating deterministic zip for split APKs: ${destZip.absolutePath}")
+        destZip.parentFile?.mkdirs()
+
+        val allFiles = mutableListOf(baseApk)
+        splitDirs.forEach { allFiles.add(File(it)) }
+
+        ZipOutputStream(FileOutputStream(destZip)).use { zos ->
+            zos.setLevel(Deflater.DEFAULT_COMPRESSION)
+            allFiles.sortedBy { it.name }.forEach { file ->
+                val entry = ZipEntry(file.name)
+                entry.time = 0L // Fixed timestamp for deterministic hash
+                zos.putNextEntry(entry)
+                file.inputStream().use { input ->
+                    input.copyTo(zos)
+                }
+                zos.closeEntry()
+            }
+        }
+
+        return destZip
     }
 
     private fun handleResponse(jsonObject: JSONObject?): VirusTotalResponse? {
