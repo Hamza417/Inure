@@ -36,6 +36,7 @@ import app.simple.inure.extensions.viewmodels.WrappedViewModel
 import app.simple.inure.preferences.FormattingPreferences
 import app.simple.inure.util.FileSizeHelper.toSize
 import app.simple.inure.util.FileUtils.toFile
+import app.simple.inure.util.HashUtils
 import app.simple.inure.util.SDKUtils
 import app.simple.inure.util.StringUtils.applyAccentColor
 import app.simple.inure.util.StringUtils.applySecondaryTextColor
@@ -115,6 +116,7 @@ class AppInformationViewModel(application: Application, private var packageInfo:
             informationList.add(getPackageName())
             informationList.add(getVersion())
             informationList.add(getVersionCode())
+            informationList.add(baseAPKHash())
             informationList.add(getInstallLocation())
             informationList.add(getState())
             informationList.add(getDataDir())
@@ -257,6 +259,18 @@ class AppInformationViewModel(application: Application, private var packageInfo:
     private fun getVersionCode(): Pair<Int, Spannable> {
         return Pair(R.string.version_code,
                     PackageUtils.getApplicationVersionCode(context, packageInfo).applySecondaryTextColor())
+    }
+
+    private fun baseAPKHash(): Pair<Int, Spannable> {
+        val hash = kotlin.runCatching {
+            val file = File(packageInfo.safeApplicationInfo.sourceDir)
+            val fullHash = HashUtils.getFileSha256(file)
+            fullHash?.chunked(2)?.joinToString(":")?.uppercase() ?: getString(R.string.not_available)
+        }.getOrElse {
+            getString(R.string.not_available)
+        }
+
+        return Pair(R.string.base_apk_hash, hash.applySecondaryTextColor())
     }
 
     private fun getInstallLocation(): Pair<Int, Spannable> {

@@ -56,6 +56,7 @@
     <string name="usage">Usage</string>
     <string name="version">Version</string>
     <string name="version_code">Version Code</string>
+    <string name="base_apk_hash">Base APK Hash</string>
     <string name="version_name">Version Name</string>
     <string name="install_location">Install Location</string>
     <string name="minimum_sdk">Minimum SDK</string>

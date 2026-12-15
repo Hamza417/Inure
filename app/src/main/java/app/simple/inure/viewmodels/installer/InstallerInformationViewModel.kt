@@ -26,6 +26,7 @@ import app.simple.inure.apk.utils.PackageUtils.safeApplicationInfo
 import app.simple.inure.extensions.viewmodels.WrappedViewModel
 import app.simple.inure.preferences.FormattingPreferences
 import app.simple.inure.util.FileUtils.toFile
+import app.simple.inure.util.HashUtils
 import app.simple.inure.util.NullSafety.isNotNull
 import app.simple.inure.util.SDKUtils
 import app.simple.inure.util.StringUtils.applyAccentColor
@@ -86,6 +87,7 @@ class InstallerInformationViewModel(application: Application, private val file: 
         list.add(getPackageName())
         list.add(getVersion())
         list.add(getVersionCode())
+        list.add(baseAPKHash())
         list.add(getBackup())
 
         if (packageInfo.isNotNull()) {
@@ -132,6 +134,22 @@ class InstallerInformationViewModel(application: Application, private val file: 
             Pair(R.string.version_code,
                  packageInfo!!.versionCode.toString().applySecondaryTextColor())
         }
+    }
+
+    private fun baseAPKHash(): Pair<Int, Spannable> {
+        val hash = kotlin.runCatching {
+            val fullHash = HashUtils.getFileSha256(file)
+
+            if (fullHash != null) {
+                fullHash.chunked(2).joinToString(":").uppercase()
+            } else {
+                getString(R.string.not_available)
+            }
+        }.getOrElse {
+            getString(R.string.not_available)
+        }
+
+        return Pair(R.string.base_apk_hash, hash.applySecondaryTextColor())
     }
 
     private fun getBackup(): Pair<Int, Spannable> {
