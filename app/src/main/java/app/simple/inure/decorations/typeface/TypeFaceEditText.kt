@@ -2,6 +2,7 @@ package app.simple.inure.decorations.typeface
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
+import android.content.ClipData
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.TypedArray
@@ -180,6 +181,14 @@ open class TypeFaceEditText : AppCompatEditText, ThemeChangedListener {
                 hideInput()
             }
         }
+    }
+
+    @Suppress("UsePropertyAccessSyntax")
+    fun copyText(onCopy: (() -> Unit)? = null) {
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        val clip = ClipData.newPlainText("Copied Text", text)
+        clipboard.setPrimaryClip(clip)
+        onCopy?.invoke()
     }
 
     fun addOnSelectionChangedListener(listener: OnSelectionChangedListener) {

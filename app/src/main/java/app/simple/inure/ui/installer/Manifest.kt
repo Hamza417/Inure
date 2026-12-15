@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import app.simple.inure.R
 import app.simple.inure.constants.BundleConstants
+import app.simple.inure.decorations.ripple.DynamicRippleTextView
 import app.simple.inure.decorations.views.LineNumberEditText
 import app.simple.inure.extensions.fragments.ScopedFragment
 import app.simple.inure.factories.installer.InstallerViewModelFactory
@@ -17,6 +18,7 @@ import java.io.File
 
 class Manifest : ScopedFragment() {
 
+    private lateinit var copy: DynamicRippleTextView
     private lateinit var text: LineNumberEditText
     private lateinit var manifestViewModel: InstallerManifestViewModel
     private var file: File? = null
@@ -24,6 +26,7 @@ class Manifest : ScopedFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.installer_fragment_manifest, container, false)
 
+        copy = view.findViewById(R.id.copy)
         text = view.findViewById(R.id.line_edit_text)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -47,6 +50,12 @@ class Manifest : ScopedFragment() {
         manifestViewModel.getSpanned().observe(viewLifecycleOwner) {
             (parentFragment as InstallerCallbacks).onLoadingFinished()
             text.setText(it)
+        }
+
+        copy.setOnClickListener {
+            text.copyText {
+                showWarning(R.string.copied, goBack = false)
+            }
         }
     }
 
