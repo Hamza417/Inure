@@ -1,7 +1,6 @@
 package app.simple.inure.viewmodels.installer
 
 import android.app.Application
-import android.content.pm.PackageInfo
 import android.os.Build
 import android.text.Spannable
 import android.util.Log
@@ -9,38 +8,26 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import app.simple.inure.R
-import app.simple.inure.apk.parsers.APKParser.getArchitecture
 import app.simple.inure.apk.parsers.APKParser.getDexData
-import app.simple.inure.apk.parsers.APKParser.getGlEsVersion
 import app.simple.inure.apk.parsers.APKParser.getMinSDK
-import app.simple.inure.apk.parsers.APKParser.getNativeLibraries
 import app.simple.inure.apk.utils.MetaUtils
 import app.simple.inure.apk.utils.PackageUtils
-import app.simple.inure.apk.utils.PackageUtils.getApplicationInstallTime
-import app.simple.inure.apk.utils.PackageUtils.getApplicationLastUpdateTime
 import app.simple.inure.apk.utils.PackageUtils.getPackageArchiveInfo
-import app.simple.inure.apk.utils.PackageUtils.getXposedDescription
-import app.simple.inure.apk.utils.PackageUtils.isBackupAllowed
 import app.simple.inure.apk.utils.PackageUtils.isXposedModule
 import app.simple.inure.apk.utils.PackageUtils.safeApplicationInfo
-import app.simple.inure.extensions.viewmodels.WrappedViewModel
-import app.simple.inure.preferences.FormattingPreferences
 import app.simple.inure.util.FileUtils.toFile
-import app.simple.inure.util.HashUtils
 import app.simple.inure.util.NullSafety.isNotNull
 import app.simple.inure.util.SDKUtils
 import app.simple.inure.util.StringUtils.applyAccentColor
 import app.simple.inure.util.StringUtils.applySecondaryTextColor
+import app.simple.inure.viewmodels.viewers.BaseInformationViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import net.dongliu.apk.parser.bean.DexClass
 import java.io.File
 import java.text.NumberFormat
 
-// TODO - create a base class for this and the other information viewmodels
-class InstallerInformationViewModel(application: Application, private val file: File) : WrappedViewModel(application) {
-
-    private var packageInfo: PackageInfo? = null
+class InstallerInformationViewModel(application: Application, private val file: File) : BaseInformationViewModel(application) {
 
     private val information: MutableLiveData<ArrayList<Pair<Int, Spannable>>> by lazy {
         MutableLiveData<ArrayList<Pair<Int, Spannable>>>().also {
@@ -115,102 +102,14 @@ class InstallerInformationViewModel(application: Application, private val file: 
         information.postValue(list)
     }
 
-    private fun getPackageName(): Pair<Int, Spannable> {
-        return Pair(R.string.package_name,
-                    packageInfo!!.packageName.applySecondaryTextColor())
-    }
-
     private fun getVersion(): Pair<Int, Spannable> {
         return Pair(R.string.version,
                     packageInfo!!.versionName?.applySecondaryTextColor() ?: "N/A".applySecondaryTextColor())
     }
 
-    private fun getVersionCode(): Pair<Int, Spannable> {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            Pair(R.string.version_code,
-                 packageInfo!!.longVersionCode.toString().applySecondaryTextColor())
-        } else {
-            @Suppress("DEPRECATION")
-            Pair(R.string.version_code,
-                 packageInfo!!.versionCode.toString().applySecondaryTextColor())
-        }
-    }
-
-    private fun baseAPKHash(): Pair<Int, Spannable> {
-        val hash = kotlin.runCatching {
-            val fullHash = HashUtils.getFileSha256(file)
-
-            if (fullHash != null) {
-                fullHash.chunked(2).joinToString(":").uppercase()
-            } else {
-                getString(R.string.not_available)
-            }
-        }.getOrElse {
-            getString(R.string.not_available)
-        }
-
-        return Pair(R.string.base_apk_hash, hash.applySecondaryTextColor())
-    }
-
-    private fun getBackup(): Pair<Int, Spannable> {
-        val isBackupAllowed = packageInfo?.isBackupAllowed() ?: false
-        val spannable = if (isBackupAllowed) {
-            getString(R.string.allowed)
-        } else {
-            getString(R.string.not_allowed)
-        }
-        return Pair(R.string.backup, spannable.applySecondaryTextColor())
-    }
-
     private fun getApkPath(): Pair<Int, Spannable> {
         return Pair(R.string.apk_base_package,
                     file.path.applySecondaryTextColor())
-    }
-
-    private fun getGlesVersion(): Pair<Int, Spannable> {
-        val glesVersion = kotlin.runCatching {
-            file.getGlEsVersion()
-        }.getOrElse {
-            getString(R.string.not_available)
-        }
-
-        return Pair(R.string.gles_version,
-                    glesVersion.applySecondaryTextColor())
-    }
-
-    private fun getArchitecture(): Pair<Int, Spannable> {
-        kotlin.runCatching {
-            return Pair(R.string.architecture,
-                        packageInfo!!.getArchitecture(context).applyAccentColor())
-        }.getOrElse {
-            return Pair(R.string.architecture,
-                        getString(R.string.not_available).applySecondaryTextColor())
-        }
-    }
-
-    private fun getNativeLibraries(): Pair<Int, Spannable> {
-        runCatching {
-            return Pair(R.string.native_libraries,
-                        packageInfo!!.getNativeLibraries(context).applySecondaryTextColor())
-        }.getOrElse {
-            return Pair(R.string.native_libraries,
-                        getString(R.string.not_available).applySecondaryTextColor())
-        }
-    }
-
-    private fun getUID(): Pair<Int, Spannable> {
-        return Pair(R.string.uid,
-                    packageInfo!!.safeApplicationInfo.uid.toString().applySecondaryTextColor())
-    }
-
-    private fun getInstallDate(): Pair<Int, Spannable> {
-        return Pair(R.string.install_date,
-                    packageInfo!!.getApplicationInstallTime(context, FormattingPreferences.getDateFormat()).applyAccentColor())
-    }
-
-    private fun getUpdateDate(): Pair<Int, Spannable> {
-        return Pair(R.string.update_date,
-                    packageInfo!!.getApplicationLastUpdateTime(context, FormattingPreferences.getDateFormat()).applyAccentColor())
     }
 
     private fun getMinSDK(): Pair<Int, Spannable> {
@@ -227,35 +126,6 @@ class InstallerInformationViewModel(application: Application, private val file: 
 
         return Pair(R.string.minimum_sdk,
                     minSdk.applyAccentColor())
-    }
-
-    private fun getTargetSDK(): Pair<Int, Spannable> {
-        val targetSdk = kotlin.runCatching {
-            "${packageInfo!!.safeApplicationInfo.targetSdkVersion}, " +
-                    SDKUtils.getSdkTitle(packageInfo!!.safeApplicationInfo.targetSdkVersion)
-        }.getOrElse {
-            it.message!!
-        }
-
-        return Pair(R.string.target_sdk,
-                    targetSdk.applyAccentColor())
-    }
-
-    private fun getXposedModule(): Pair<Int, Spannable> {
-        val string = buildString {
-            if (packageInfo!!.safeApplicationInfo.isXposedModule()) {
-                append(getString(R.string.yes))
-            } else {
-                append(getString(R.string.no))
-            }
-        }
-
-        return Pair(R.string.xposed_module, string.applySecondaryTextColor())
-    }
-
-    private fun getXposedDescription(): Pair<Int, Spannable> {
-        return Pair(R.string.description,
-                    packageInfo!!.safeApplicationInfo.getXposedDescription().applySecondaryTextColor())
     }
 
     private fun getMethodCount(): Pair<Int, Spannable> {
