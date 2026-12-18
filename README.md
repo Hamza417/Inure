@@ -17,6 +17,7 @@ An elegant Android app manager.
 [![Crowdin](https://badges.crowdin.net/inure/localized.svg)](https://crowdin.com/project/inure)
 [![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-blue?logo=telegram&logoColor=white)](https://t.me/inure_app_manager)
 [![Telegram Group](https://img.shields.io/badge/Telegram%20Group-blue?logo=telegram&logoColor=white)](https://t.me/inure_app_grp)
+![](https://shields.rbtlog.dev/simple/app.simple.inure)
 
 ## Download
 
