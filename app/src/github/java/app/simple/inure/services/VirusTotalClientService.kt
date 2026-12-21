@@ -144,9 +144,10 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val targetFile = getTargetFileForScan(packageInfo).absolutePath
+                val targetFile = getTargetFileForScan(packageInfo)
+                val targetFileAbsolutePath = targetFile.absolutePath
 
-                VirusTotalClient.getInstance().onlyScanFile(targetFile).collect { response ->
+                VirusTotalClient.getInstance().onlyScanFile(targetFileAbsolutePath).collect { response ->
                     when (response) {
                         is VirusTotalResult.Error -> {
                             _failedFlow.emit(response)
@@ -220,9 +221,10 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val targetFile = getTargetFileForScan(packageInfo).absolutePath
+                val targetFile = getTargetFileForScan(packageInfo)
+                val targetFileAbsolutePath = targetFile.absolutePath
 
-                VirusTotalClient.getInstance().scanFile(targetFile).collect { response ->
+                VirusTotalClient.getInstance().scanFile(targetFileAbsolutePath).collect { response ->
                     when (response) {
                         is VirusTotalResult.Error -> {
                             _failedFlow.emit(response)
@@ -341,7 +343,7 @@ class VirusTotalClientService : Service() {
         Log.d(TAG, "Creating deterministic zip for split APKs: ${destZip.absolutePath}")
         destZip.parentFile?.mkdirs()
 
-        val allFiles = mutableListOf(baseApk)
+        val allFiles = mutableSetOf(baseApk)
         splitDirs.forEach { allFiles.add(File(it)) }
 
         ZipOutputStream(FileOutputStream(destZip)).use { zos ->
