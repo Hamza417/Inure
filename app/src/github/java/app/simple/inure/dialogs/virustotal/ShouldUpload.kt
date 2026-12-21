@@ -39,15 +39,30 @@ class ShouldUpload : ScopedBottomSheetFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         kotlin.runCatching {
+            val splitDirs = packageInfo.safeApplicationInfo.splitSourceDirs
+            val isSplitApk = !splitDirs.isNullOrEmpty()
+            val totalSize = if (isSplitApk) {
+                val baseSize = packageInfo.safeApplicationInfo.sourceDir.toFile().length()
+                val splitSize = splitDirs.sumOf { it.toFile().length() }
+                baseSize + splitSize
+            } else {
+                packageInfo.safeApplicationInfo.sourceDir.toFile().length()
+            }
+            
             data.text = buildString {
                 append(packageInfo.safeApplicationInfo.name)
                 append("(")
                 append(packageInfo.versionName)
                 append(")-")
-                append(packageInfo.safeApplicationInfo.sourceDir.toFile().name)
+                if (isSplitApk) {
+                    append(packageInfo.safeApplicationInfo.sourceDir.toFile().name.substringBeforeLast("."))
+                    append(".apks.zip")
+                } else {
+                    append(packageInfo.safeApplicationInfo.sourceDir.toFile().name)
+                }
                 append(" ")
                 append("(")
-                append(packageInfo.safeApplicationInfo.sourceDir.toFile().length().toSize())
+                append(totalSize.toSize())
                 append(")")
             }
         }.getOrElse {
