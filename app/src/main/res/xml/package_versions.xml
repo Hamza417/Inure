@@ -15,11 +15,12 @@
     <string name="org.mattvchandler.a2050" translatable="false">MIT</string>
     <string name="com.phyrexianarena.app" translatable="false">MIT</string>
     <string name="nl.eventinfra.wifisetup" translatable="false">Apache-2.0</string>
-    <string name="info.metadude.android.congress.schedule" translatable="false">Apache-2.0</string>
     <string name="io.github.nvlad1.function3danimator" translatable="false">MIT</string>
     <string name="org.andresoviedo.dddmodel2" translatable="false">MIT</string>
     <string name="space.nish.stlviewer" translatable="false">Apache-2.0</string>
     <string name="net.yukh.xui" translatable="false">MIT</string>
+    <string name="app.fourmytravels" translatable="false">GPL-3.0-only</string>
+    <string name="info.metadude.android.congress.schedule" translatable="false">Apache-2.0</string>
     <string name="io.github.rotundtapir.fivehundred" translatable="false">GPL-3.0-or-later</string>
     <string name="dev.co508.soundboard" translatable="false">GPL-3.0-only</string>
     <string name="com.tokyoxpa3.socksclient" translatable="false">MIT</string>
@@ -30,6 +31,7 @@
     <string name="se.tube42.p9.android" translatable="false">GPL-2.0-only</string>
     <string name="business.braid.polycule" translatable="false">EUPL-1.2</string>
     <string name="at.h4x.awhip" translatable="false">GPL-3.0-or-later</string>
+    <string name="com.webuntis.dashboard" translatable="false">GPL-3.0-only</string>
     <string name="com.github.sourzo.a_rithist" translatable="false">AGPL-3.0-only</string>
     <string name="a2dp.Vol" translatable="false">GPL-3.0-only</string>
     <string name="io.github.rainerwingel.aurallisten" translatable="false">GPL-3.0-only</string>
@@ -93,7 +95,7 @@
     <string name="dev.ukanth.ufirewall" translatable="false">GPL-3.0-only</string>
     <string name="org.strawberryforum.argentum" translatable="false">Unlicense</string>
     <string name="com.filestech.agenda_tech" translatable="false">Apache-2.0</string>
-    <string name="de.jeanlucmakiola.agendula" translatable="false">MIT</string>
+    <string name="de.jeanlucmakiola.agendula" translatable="false">GPL-3.0-or-later</string>
     <string name="com.mobilefork.hermesagent" translatable="false">MIT</string>
     <string name="com.agepony.app" translatable="false">Apache-2.0</string>
     <string name="com.tughi.aggregator" translatable="false">GPL-3.0-only</string>
@@ -122,6 +124,7 @@
     <string name="de.huttersoft.mightyalarmclock" translatable="false">GPL-3.0-only</string>
     <string name="co.adityarajput.alarmetrics" translatable="false">GPL-3.0-only</string>
     <string name="ai.privatebydesign.albi" translatable="false">Apache-2.0</string>
+    <string name="dev.daniel.jigsaw" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.kaanelloed.iconeration" translatable="false">GPL-3.0-only</string>
     <string name="com.example.notificationalerter" translatable="false">Apache-2.0</string>
     <string name="com.github.m374lx.alexvsbus" translatable="false">GPL-3.0-or-later</string>
@@ -199,6 +202,7 @@
     <string name="org.gsmlg.semaphore" translatable="false">MIT</string>
     <string name="de.danoeh.antennapod" translatable="false">GPL-3.0-only</string>
     <string name="com.antivocale.app" translatable="false">Apache-2.0</string>
+    <string name="de.ueen.antpod" translatable="false">GPL-3.0-only</string>
     <string name="ch.logixisland.anuto" translatable="false">GPL-2.0-only</string>
     <string name="com.anxcye.anx_reader" translatable="false">MIT</string>
     <string name="org.liberty.android.fantastischmemo" translatable="false">GPL-2.0-only</string>
@@ -218,7 +222,6 @@
     <string name="org.nuclearfog.apollo" translatable="false">GPL-3.0-or-later</string>
     <string name="neth.iecal.curbox" translatable="false">GPL-3.0-or-later</string>
     <string name="de.grobox.appbundlereporter" translatable="false">GPL-3.0-or-later</string>
-    <string name="dev.pranav.applock" translatable="false">MIT</string>
     <string name="io.github.muntashirakon.AppManager" translatable="false">GPL-3.0-only</string>
     <string name="com.gitlab.ardash.appleflinger.android" translatable="false">GPL-3.0-or-later</string>
     <string name="org.microg.nlp.backend.apple" translatable="false">Apache-2.0</string>
@@ -254,7 +257,7 @@
     <string name="org.woheller69.arity" translatable="false">Apache-2.0</string>
     <string name="org.arkikeskus.launcher" translatable="false">Apache-2.0</string>
     <string name="io.github.kotchwane.arkitekturo" translatable="false">GPL-3.0-only</string>
-    <string name="dev.armbat" translatable="false">Apache-2.0</string>
+    <string name="dev.armbat" translatable="false">GPL-3.0-or-later</string>
     <string name="com.anysoftkeyboard.languagepack.armenian2" translatable="false">Apache-2.0</string>
     <string name="com.dnfapps.arrmatey" translatable="false">MIT</string>
     <string name="com.sidhant.arrowescape" translatable="false">GPL-3.0-only</string>
@@ -359,7 +362,6 @@
     <string name="de.bahnvorhersage.app" translatable="false">GPL-3.0-or-later</string>
     <string name="com.pep1lo.bakerspercentagecalculator" translatable="false">Apache-2.0</string>
     <string name="com.ashkanrafiee.balance" translatable="false">GPL-3.0-only</string>
-    <string name="org.eukalyptus.balance" translatable="false">GPL-3.0-only</string>
     <string name="com.jeffliu.balancetheball" translatable="false">GPL-3.0-only</string>
     <string name="com.bald.uriah.baldphone" translatable="false">Apache-2.0</string>
     <string name="com.simondalvai.ball2box" translatable="false">AGPL-3.0-or-later</string>
@@ -563,6 +565,7 @@
     <string name="com.anysoftkeyboard.languagepack.bribri" translatable="false">Apache-2.0</string>
     <string name="com.mostafa.brickblast" translatable="false">MIT</string>
     <string name="app.brix" translatable="false">GPL-3.0-only</string>
+    <string name="com.sidhant.brixy" translatable="false">GPL-3.0-only</string>
     <string name="com.galagidae.broadboard" translatable="false">GPL-3.0-or-later</string>
     <string name="com.flauschcode.broccoli" translatable="false">GPL-3.0-only</string>
     <string name="org.broguece.game" translatable="false">AGPL-3.0-or-later</string>
@@ -625,7 +628,7 @@
     <string name="de.k3b.android.calef" translatable="false">GPL-3.0-or-later</string>
     <string name="ch.ihdg.calendarcolor" translatable="false">MIT</string>
     <string name="org.sufficientlysecure.ical" translatable="false">GPL-3.0-only</string>
-    <string name="de.jeanlucmakiola.calendula" translatable="false">MIT</string>
+    <string name="de.jeanlucmakiola.calendula" translatable="false">GPL-3.0-or-later</string>
     <string name="de.duecki.calibraw" translatable="false">GPL-3.0-or-later</string>
     <string name="de.doen1el.calibreWebCompanion" translatable="false">GPL-3.0-only</string>
     <string name="io.github.gonbei774.calisthenicsmemory" translatable="false">GPL-3.0-only</string>
@@ -710,6 +713,7 @@
     <string name="cc.narumi.chaldea.fdroid" translatable="false">AGPL-3.0-only</string>
     <string name="com.github.jameshnsears.chance" translatable="false">Apache-2.0</string>
     <string name="com.bernaferrari.changedetection" translatable="false">Apache-2.0</string>
+    <string name="com.aipos.chargewatt" translatable="false">GPL-3.0-or-later</string>
     <string name="com.chatroom.app" translatable="false">MIT</string>
     <string name="dev.theolm.wwc" translatable="false">MIT</string>
     <string name="org.secuso.privacyfriendlydame" translatable="false">GPL-3.0-or-later</string>
@@ -717,6 +721,7 @@
     <string name="com.chemistry.admin.chemistrylab" translatable="false">MIT</string>
     <string name="com.furthersecrets.chemsearch" translatable="false">MIT</string>
     <string name="com.cheogram.android" translatable="false">GPL-3.0-only</string>
+    <string name="com.sidhant.chequeen" translatable="false">GPL-3.0-only</string>
     <string name="de.live.gdev.cherrymusic" translatable="false">MIT</string>
     <string name="jwtc.android.chess" translatable="false">MIT</string>
     <string name="com.chess.clock" translatable="false">MPL-2.0</string>
@@ -739,6 +744,7 @@
     <string name="org.hollowbamboo.chordreader2" translatable="false">GPL-3.0-only</string>
     <string name="com.rcmz.chromalauncher" translatable="false">MIT</string>
     <string name="net.pmarks.chromadoze" translatable="false">GPL-3.0-only</string>
+    <string name="org.chromium.chrome.fdroid" translatable="false">BSD-3-Clause</string>
     <string name="dev.cognitivity.chronal" translatable="false">CC0-1.0</string>
     <string name="com.vicolo.chrono" translatable="false">GPL-3.0-or-later</string>
     <string name="fr.jnda.android.system.smsscheduler" translatable="false">GPL-3.0-only</string>
@@ -877,6 +883,7 @@
     <string name="com.santiagorodriguez.countaway" translatable="false">Apache-2.0</string>
     <string name="fr.counted.app" translatable="false">AGPL-3.0-only</string>
     <string name="me.tsukanov.counter" translatable="false">Apache-2.0</string>
+    <string name="com.superdavelab.countersink" translatable="false">GPL-3.0-or-later</string>
     <string name="com.vectorlogic.blackjackcounter" translatable="false">Apache-2.0</string>
     <string name="com.kanedias.vanilla.coverfetch" translatable="false">GPL-3.0-only</string>
     <string name="org.pipoypipagames.cowsrevenge" translatable="false">GPL-3.0-only</string>
@@ -945,6 +952,7 @@
     <string name="br.com.gualandi.dailypill" translatable="false">GPL-3.0-or-later</string>
     <string name="com.soberdigital.screentimetracker" translatable="false">GPL-3.0-or-later</string>
     <string name="com.gnzalobnites.dailywallpapers" translatable="false">GPL-3.0-or-later</string>
+    <string name="com.sidhant.dailyword" translatable="false">GPL-3.0-only</string>
     <string name="com.demizo.daily_you" translatable="false">GPL-3.0-only</string>
     <string name="io.github.jica98" translatable="false">MIT</string>
     <string name="com.dailybeat.app" translatable="false">GPL-3.0-only</string>
@@ -1001,7 +1009,6 @@
     <string name="de.markusfisch.android.libra" translatable="false">MIT</string>
     <string name="com.decred.decredaddressscanner" translatable="false">ISC</string>
     <string name="org.decsync.cc" translatable="false">GPL-3.0-only</string>
-    <string name="ca.snoe.deedum" translatable="false">GPL-3.0-only</string>
     <string name="com.nomadlabs.labcoat.deeplinks" translatable="false">Apache-2.0</string>
     <string name="com.vladrip.drgassistant" translatable="false">Apache-2.0</string>
     <string name="com.yogeshpaliyal.deepr" translatable="false">MIT</string>
@@ -1071,6 +1078,7 @@
     <string name="fr.nanoy.dinomail_app" translatable="false">GPL-3.0-or-later</string>
     <string name="com.servoz.appsdisabler" translatable="false">GPL-3.0-or-later</string>
     <string name="tk.giesecke.disaster_radio" translatable="false">GPL-3.0-only</string>
+    <string name="com.disctracker.app" translatable="false">GPL-3.0-only</string>
     <string name="org.quicksc0p3r.discordtimestamp" translatable="false">Apache-2.0</string>
     <string name="eu.hxreborn.discoveradsfilter" translatable="false">GPL-3.0-only</string>
     <string name="com.vincent_falzon.discreetlauncher" translatable="false">GPL-3.0-only</string>
@@ -1139,6 +1147,7 @@
     <string name="com.moimob.drinkable" translatable="false">MIT</string>
     <string name="com.drip" translatable="false">GPL-3.0-only</string>
     <string name="com.johanpy.drivesoberly" translatable="false">Apache-2.0</string>
+    <string name="com.sepidehmiller.drivetime" translatable="false">MIT</string>
     <string name="com.github.umer0586.droidpad" translatable="false">GPL-3.0-only</string>
     <string name="com.looker.droidify" translatable="false">GPL-3.0-or-later</string>
     <string name="com.nemesis.droidcrypt" translatable="false">MIT</string>
@@ -1228,7 +1237,6 @@
     <string name="io.element.android.x" translatable="false">AGPL-3.0-or-later</string>
     <string name="io.github.vendelin8.elements" translatable="false">MIT</string>
     <string name="com.elfeedcljsrn" translatable="false">Apache-2.0</string>
-    <string name="org.eukalyptus.liquidrechner" translatable="false">GPL-3.0-only</string>
     <string name="com.deepanjanxyz.notepad" translatable="false">MIT</string>
     <string name="com.github.autodiag2.elm327emu" translatable="false">GPL-3.0-only</string>
     <string name="koeln.mop.elpeefpe" translatable="false">Unlicense</string>
@@ -1365,6 +1373,7 @@
     <string name="org.fcitx.fcitx5.android.plugin.thai" translatable="false">LGPL-2.1-only</string>
     <string name="org.fcitx.fcitx5.android.plugin.unikey" translatable="false">LGPL-2.1-only</string>
     <string name="com.mkx.hrttracker" translatable="false">GPL-3.0-only</string>
+    <string name="com.feathertranskript.app" translatable="false">MIT</string>
     <string name="at.j0s.meyercard.app" translatable="false">Apache-2.0</string>
     <string name="info.metadude.android.fediday.schedule" translatable="false">Apache-2.0</string>
     <string name="fr.gouv.etalab.mastodon" translatable="false">GPL-3.0-only</string>
@@ -1480,14 +1489,15 @@
     <string name="de.justquitstudios.fluttermcsweepy" translatable="false">GPL-3.0-or-later</string>
     <string name="com.flux" translatable="false">GPL-3.0-only</string>
     <string name="com.mskd.flux" translatable="false">GPL-3.0-or-later</string>
-    <string name="de.circle_dev.flux_news" translatable="false">BSD-3-Clause</string>
     <string name="com.ivarna.fluxlinux" translatable="false">GPL-3.0-only</string>
+    <string name="de.circle_dev.flux_news" translatable="false">BSD-3-Clause</string>
     <string name="com.luchowl.flybook" translatable="false">MIT</string>
     <string name="dev.spiegl.flyingcarpet" translatable="false">GPL-3.0-only</string>
     <string name="org.decsync.flym" translatable="false">GPL-3.0-only</string>
     <string name="de.nulide.findmydevice" translatable="false">GPL-3.0-only</string>
     <string name="de.nulide.findmydevice.edge" translatable="false">GPL-3.0-only</string>
     <string name="ch.mydoli.focal" translatable="false">GPL-3.0-or-later</string>
+    <string name="com.flyboybyte.focusfence" translatable="false">AGPL-3.0-only</string>
     <string name="com.focus.launcher" translatable="false">GPL-3.0-or-later</string>
     <string name="com.focusbuddy.app" translatable="false">GPL-3.0-or-later</string>
     <string name="io.github.alunoadsnoite.focusfeed" translatable="false">MIT</string>
@@ -1643,6 +1653,7 @@
     <string name="com.vulnerabbity.geoperion" translatable="false">GPL-3.0-or-later</string>
     <string name="com.anysoftkeyboard.languagepack.georgian" translatable="false">Apache-2.0</string>
     <string name="page.ooooo.geoshare" translatable="false">GPL-3.0-or-later</string>
+    <string name="com.geotagcamera.geotagginglocationonphoto" translatable="false">GPL-3.0-or-later</string>
     <string name="org.app.geotagvideocamera" translatable="false">GPL-3.0-only</string>
     <string name="com.freetime.geoweather" translatable="false">Apache-2.0</string>
     <string name="se.pp.mc.android.Gerberoid" translatable="false">GPL-3.0-or-later</string>
@@ -1769,7 +1780,6 @@
     <string name="de.codecivil.habsgleich" translatable="false">GPL-3.0-or-later</string>
     <string name="com.anysoftkeyboard.languagepack.hackerkeyboardlayout" translatable="false">Apache-2.0</string>
     <string name="de.anderdonau.hackersdiet" translatable="false">GPL-2.0-or-later</string>
-    <string name="org.pocketworkstation.pckeyboard" translatable="false">Apache-2.0</string>
     <string name="com.jiaqifeng.hacki" translatable="false">GPL-3.0-only</string>
     <string name="info.metadude.android.hackover.schedule" translatable="false">Apache-2.0</string>
     <string name="io.mainframe.hacs" translatable="false">MIT</string>
@@ -1795,7 +1805,6 @@
     <string name="com.hobbyone.HashDroid" translatable="false">GPL-3.0-or-later</string>
     <string name="com.grappim.hateitorrateit.fdroid" translatable="false">Apache-2.0</string>
     <string name="info.varden.hauk" translatable="false">Apache-2.0</string>
-    <string name="io.github.kennethchoinfosec.haven" translatable="false">GPL-3.0-only</string>
     <string name="sh.haven.app" translatable="false">GPL-3.0-only</string>
     <string name="com.anysoftkeyboard.languagepack.hawaiian" translatable="false">Apache-2.0</string>
     <string name="com.biotstoiq.hayago" translatable="false">MIT</string>
@@ -1915,6 +1924,7 @@
     <string name="de.kaffeemitkoffein.imagepipe" translatable="false">GPL-3.0-or-later</string>
     <string name="de.niendo.ImapNotes3" translatable="false">GPL-3.0-only</string>
     <string name="com.soul_99.suIMD" translatable="false">GPL-3.0-only</string>
+    <string name="com.imgedt.app" translatable="false">GPL-3.0-only</string>
     <string name="com.ensoft.imgurviewer" translatable="false">GPL-3.0-only</string>
     <string name="app.alextran.immich" translatable="false">AGPL-3.0-only</string>
     <string name="com.exner.tools.immichuploader" translatable="false">EUPL-1.2</string>
@@ -1924,7 +1934,6 @@
     <string name="com.improvement_roll" translatable="false">GPL-3.0-only</string>
     <string name="net.inbox.pager" translatable="false">GPL-3.0-only</string>
     <string name="org.smc.inputmethod.indic" translatable="false">Apache-2.0</string>
-    <string name="com.indieweb.indigenous" translatable="false">GPL-3.0-only</string>
     <string name="com.anysoftkeyboard.languagepack.indonesian" translatable="false">Apache-2.0</string>
     <string name="uk.sensoryunderload.infinilist" translatable="false">GPL-3.0-or-later</string>
     <string name="fr.corenting.convertisseureurofranc" translatable="false">MIT</string>
@@ -2133,11 +2142,13 @@
     <string name="com.shapeshed.kiosk" translatable="false">Apache-2.0</string>
     <string name="fr.neamar.kiss" translatable="false">GPL-3.0-only</string>
     <string name="com.tombursch.kitchenowl" translatable="false">AGPL-3.0-only</string>
+    <string name="app.kite" translatable="false">AGPL-3.0-only</string>
     <string name="de.kitshn.android" translatable="false">GPL-3.0-or-later</string>
     <string name="io.github.drumber.kitsune" translatable="false">Apache-2.0</string>
     <string name="com.rws.kittylauncher" translatable="false">GPL-3.0-only</string>
     <string name="org.kiwix.kiwixmobile.standalone" translatable="false">GPL-3.0-only</string>
     <string name="com.buzbuz.smartautoclicker" translatable="false">GPL-2.0-or-later</string>
+    <string name="app.klipino" translatable="false">GPL-3.0-only</string>
     <string name="com.koshai_limited.klock" translatable="false">GPL-3.0-or-later</string>
     <string name="com.marotoweb.kmemo" translatable="false">GPL-3.0-only</string>
     <string name="de.spahr.ausgaben" translatable="false">GPL-3.0-only</string>
@@ -2449,6 +2460,7 @@
     <string name="com.kylefreed.mahjongscore" translatable="false">GPL-3.0-or-later</string>
     <string name="com.sidhant.mahjong" translatable="false">GPL-3.0-only</string>
     <string name="com.vortessence.mahjong" translatable="false">GPL-3.0-only</string>
+    <string name="org.mensaplan.app" translatable="false">GPL-3.0-or-later</string>
     <string name="com.danemadsen.maid" translatable="false">MIT</string>
     <string name="com.hatsyrei.maidnative" translatable="false">MIT</string>
     <string name="de.monocles.mail" translatable="false">Apache-2.0</string>
@@ -2477,7 +2489,7 @@
     <string name="net.gsantner.markor" translatable="false">Apache-2.0</string>
     <string name="com.markreader" translatable="false">GPL-3.0-only</string>
     <string name="com.marlinid.marlin" translatable="false">MIT</string>
-    <string name="app.marmalade.stt" translatable="false">MIT</string>
+    <string name="app.marmalade.stt" translatable="false">Apache-2.0</string>
     <string name="app.marmalade.tts" translatable="false">GPL-3.0-or-later</string>
     <string name="org.covolunablu.marswallpaper" translatable="false">GPL-3.0-only</string>
     <string name="studio.coldstream.mars_lwp" translatable="false">GPL-3.0-or-later</string>
@@ -2619,7 +2631,7 @@
     <string name="moe.martini.midictrl" translatable="false">GPL-3.0-only</string>
     <string name="com.gnethomelinux.midistrum" translatable="false">GPL-3.0-only</string>
     <string name="com.kaz.midnight" translatable="false">GPL-3.0-only</string>
-    <string name="dev.midnightbeam" translatable="false">MIT</string>
+    <string name="dev.midnightbeam" translatable="false">AGPL-3.0-only</string>
     <string name="ca.farrelltonsolar.classic" translatable="false">Apache-2.0</string>
     <string name="de.syss.MifareClassicTool" translatable="false">GPL-3.0-only</string>
     <string name="com.tuntori.mightieramp" translatable="false">MIT</string>
@@ -2666,6 +2678,7 @@
     <string name="com.sidhant.mistycube" translatable="false">GPL-3.0-only</string>
     <string name="ua.gardenapple.itchupdater" translatable="false">GPL-3.0-only</string>
     <string name="com.yozachar.apps.soundcraftmixer" translatable="false">MIT</string>
+    <string name="com.mudlej.mjgallery" translatable="false">GPL-3.0-or-later</string>
     <string name="com.gitlab.mudlej.MjPdfReader" translatable="false">GPL-3.0-only</string>
     <string name="com.zarathustra.mnemosyne" translatable="false">GPL-3.0-only</string>
     <string name="net.moasdawiki.app" translatable="false">GPL-3.0-only</string>
@@ -2699,6 +2712,7 @@
     <string name="de.monocles.chat" translatable="false">AGPL-3.0-only</string>
     <string name="de.monocles.social" translatable="false">GPL-3.0-only</string>
     <string name="de.monocles.translator" translatable="false">EUPL-1.2</string>
+    <string name="com.sidhant.monohop" translatable="false">GPL-3.0-only</string>
     <string name="com.monostr.app" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.ztftrue.music" translatable="false">Apache-2.0</string>
     <string name="com.lcdcode.moodcairns" translatable="false">GPL-3.0-only</string>
@@ -2729,12 +2743,14 @@
     <string name="org.musicpd" translatable="false">GPL-2.0-or-later</string>
     <string name="miccah.mpvremote" translatable="false">GPL-3.0-only</string>
     <string name="is.xyz.mpv" translatable="false">MIT</string>
+    <string name="com.mpx.player" translatable="false">GPL-3.0-only</string>
     <string name="org.mqvpn.app" translatable="false">Apache-2.0</string>
     <string name="info.metadude.android.mrmcd.schedule" translatable="false">Apache-2.0</string>
     <string name="top.yztz.msggo" translatable="false">GPL-3.0-or-later</string>
     <string name="com.gelakinetic.mtgfam" translatable="false">MIT</string>
     <string name="cz.mts.phone" translatable="false">GPL-3.0-only</string>
     <string name="de.neuwirthinformatik.alexander.mtuo" translatable="false">MIT</string>
+    <string name="org.muslimtechnician.muajjin" translatable="false">MIT</string>
     <string name="rocks.mucke" translatable="false">GPL-3.0-only</string>
     <string name="org.dkf.jmule" translatable="false">Apache-2.0</string>
     <string name="net.mullvad.mullvadvpn" translatable="false">GPL-3.0-or-later</string>
@@ -2932,6 +2948,7 @@
     <string name="com.sidhant.nonogram" translatable="false">GPL-3.0-only</string>
     <string name="com.nononsenseapps.notepad" translatable="false">GPL-3.0-or-later</string>
     <string name="xyz.linerly.nontrinsic" translatable="false">GPL-3.0-or-later</string>
+    <string name="com.devparadise.nook" translatable="false">GPL-3.0-or-later</string>
     <string name="com.noorconnect.app" translatable="false">GPL-3.0-only</string>
     <string name="com.mirfatif.noorulhuda" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.nooto.app" translatable="false">AGPL-3.0-or-later</string>
@@ -3276,6 +3293,7 @@
     <string name="org.css_apps_m3.password_manager" translatable="false">GPL-3.0-only</string>
     <string name="com.glitterware.passy" translatable="false">GPL-3.0-only</string>
     <string name="com.anoopknr.pastebin" translatable="false">GPL-3.0-only</string>
+    <string name="org.pasteque.client" translatable="false">GPL-3.0-or-later</string>
     <string name="de.thewolfwalkexperience.software.patchpilot" translatable="false">GPL-3.0-only</string>
     <string name="com.sidhant.path" translatable="false">GPL-3.0-only</string>
     <string name="ru.henridellal.patolli" translatable="false">GPL-3.0-only</string>
@@ -3342,6 +3360,7 @@
     <string name="player.phonograph.plus" translatable="false">GPL-3.0-only</string>
     <string name="site.aroy.phosphor" translatable="false">MIT</string>
     <string name="com.burhanrashid52.photoediting" translatable="false">MIT</string>
+    <string name="norayr.am.photolightmeter" translatable="false">GPL-3.0-only</string>
     <string name="fr.s13d.photobackup" translatable="false">GPL-2.0-only</string>
     <string name="la.daube.photochiotte" translatable="false">GPL-3.0-only</string>
     <string name="dev.leonlatsch.photok" translatable="false">Apache-2.0</string>
@@ -3422,6 +3441,7 @@
     <string name="io.github.scovillo.playondlna" translatable="false">GPL-3.0-only</string>
     <string name="com.arslandaim.playtube" translatable="false">GPL-3.0-or-later</string>
     <string name="hu.vmiklos.plees_tracker" translatable="false">MIT</string>
+    <string name="rocks.pkb.plektra" translatable="false">GPL-3.0-only</string>
     <string name="tech.techlore.plexus" translatable="false">GPL-3.0-only</string>
     <string name="xyz.iridiumion.plucklockex" translatable="false">MIT</string>
     <string name="at.or.at.plugoffairplane" translatable="false">GPL-3.0-or-later</string>
@@ -3594,7 +3614,6 @@
     <string name="com.sidhant.queens" translatable="false">GPL-3.0-only</string>
     <string name="de.huppke.questlog" translatable="false">GPL-3.0-or-later</string>
     <string name="com.mattmaniak.queueToDo" translatable="false">MIT</string>
-    <string name="org.difft.temptalk" translatable="false">AGPL-3.0-or-later</string>
     <string name="io.github.chayanforyou.quickball" translatable="false">GPL-3.0-or-later</string>
     <string name="io.github.subhamtyagi.quickcalculation" translatable="false">GPL-3.0-only</string>
     <string name="com.tomer.draw" translatable="false">GPL-3.0-only</string>
@@ -3708,6 +3727,7 @@
     <string name="io.github.adithya_jayan.myrepertoirapp.fdroid" translatable="false">Apache-2.0</string>
     <string name="com.devasy.repforge" translatable="false">Apache-2.0</string>
     <string name="com.samyak.repostore" translatable="false">MIT</string>
+    <string name="io.github.marvinbaudach.reprise" translatable="false">GPL-3.0-or-later</string>
     <string name="com.olaf.rereminder" translatable="false">GPL-3.0-only</string>
     <string name="com.example.research" translatable="false">MIT</string>
     <string name="com.futurice.android.reservator" translatable="false">BSD-3-Clause</string>
@@ -3813,6 +3833,7 @@
     <string name="com.ruesga.rview" translatable="false">Apache-2.0</string>
     <string name="io.github.revocx35.rwr" translatable="false">GPL-3.0-only</string>
     <string name="bilalsul.rzr" translatable="false">GPL-3.0-only</string>
+    <string name="com.lukestudio.fileencryptor2" translatable="false">MIT</string>
     <string name="com.npes87184.s2tdroid.donate" translatable="false">GPL-3.0-or-later</string>
     <string name="com.adilhanney.saber" translatable="false">GPL-3.0-only</string>
     <string name="de.kromke.andreas.safmediascanner" translatable="false">GPL-3.0-only</string>
@@ -3865,6 +3886,7 @@
     <string name="com.github.vatbub.scoreboard" translatable="false">Apache-2.0</string>
     <string name="org.pichove.scorecounter" translatable="false">GPL-3.0-or-later</string>
     <string name="com.github.trivialloop.scorehub" translatable="false">GPL-3.0-only</string>
+    <string name="com.robertplant.scottishtides" translatable="false">GPL-3.0-only</string>
     <string name="com.jarsilio.android.scrambledeggsif" translatable="false">GPL-3.0-only</string>
     <string name="com.jsearra.scramblednet" translatable="false">GPL-3.0-only</string>
     <string name="app.scratchpad.launcher" translatable="false">GPL-3.0-only</string>
@@ -3882,6 +3904,7 @@
     <string name="dev.thaulow.scrib" translatable="false">Apache-2.0</string>
     <string name="org.scrib.transcriber" translatable="false">GPL-3.0-or-later</string>
     <string name="eu.veldsoft.scribe4" translatable="false">GPL-3.0-only</string>
+    <string name="cc.poppi.scripta" translatable="false">GPL-3.0-only</string>
     <string name="app.scrubby.scrubby" translatable="false">MIT</string>
     <string name="com.norsehorse.scrubpony" translatable="false">Apache-2.0</string>
     <string name="ca.rmen.android.scrumchatter" translatable="false">GPL-3.0-only</string>
@@ -3947,7 +3970,6 @@
     <string name="tech.lolli.toolbox" translatable="false">GPL-3.0-only</string>
     <string name="network.loki.messenger.fdroid" translatable="false">GPL-3.0-only</string>
     <string name="site.leos.setter" translatable="false">Apache-2.0</string>
-    <string name="com.designlife.justdo" translatable="false">MIT</string>
     <string name="org.hwyl.sexytopo" translatable="false">GPL-3.0-only</string>
     <string name="lu.knaff.alain.saf_sftp" translatable="false">GPL-3.0-or-later</string>
     <string name="dev.lutergs.sgaod" translatable="false">MIT</string>
@@ -3983,7 +4005,6 @@
     <string name="com.sidhant.shikaku" translatable="false">GPL-3.0-only</string>
     <string name="org.application.shikiapp" translatable="false">GPL-3.0-only</string>
     <string name="com.desarrollodroide.pagekeeper" translatable="false">Apache-2.0</string>
-    <string name="com.alaskalinuxuser.shipcaptainandcrew" translatable="false">Apache-2.0</string>
     <string name="com.churan.shizako" translatable="false">Apache-2.0</string>
     <string name="com.kitsumed.shizucallrecorder" translatable="false">GPL-3.0-or-later</string>
     <string name="me.timschneeberger.shizustore" translatable="false">GPL-3.0-or-later</string>
@@ -4001,6 +4022,7 @@
     <string name="com.elementlo.spark_list" translatable="false">Apache-2.0</string>
     <string name="org.billthefarmer.shorty" translatable="false">GPL-3.0-only</string>
     <string name="app.shosetsu.android.fdroid" translatable="false">GPL-3.0-only</string>
+    <string name="xyz.waozi.shovey" translatable="false">BSD-3-Clause</string>
     <string name="de.k3b.android.geo2articlesmap" translatable="false">GPL-3.0-or-later</string>
     <string name="com.wirelessalien.android.moviedb" translatable="false">GPL-3.0-only</string>
     <string name="fr.s2009.shutapp" translatable="false">GPL-3.0-only</string>
@@ -4057,6 +4079,7 @@
     <string name="com.simplemobiletools.thankyou" translatable="false">GPL-3.0-only</string>
     <string name="com.razeeman.util.simpletimetracker" translatable="false">GPL-3.0-or-later</string>
     <string name="com.theforeveriris.simplevoicetool" translatable="false">MIT</string>
+    <string name="com.github.eylenburg.simpleymd" translatable="false">AGPL-3.0-only</string>
     <string name="tr.com.basarsubasi.simplefitnessapp" translatable="false">MIT</string>
     <string name="raffarti.simpleadvancedmetronome" translatable="false">GPL-3.0-only</string>
     <string name="com.garyodernichts.downgrader" translatable="false">Apache-2.0</string>
@@ -4181,6 +4204,7 @@
     <string name="com.odweta.solon" translatable="false">GPL-3.0-or-later</string>
     <string name="org.woheller69.solxpect" translatable="false">GPL-3.0-only</string>
     <string name="app.solyto" translatable="false">AGPL-3.0-only</string>
+    <string name="dev.vic41148.somn" translatable="false">GPL-3.0-only</string>
     <string name="lu.knaff.alain.son_of_hacker" translatable="false">Apache-2.0</string>
     <string name="com.anysoftkeyboard.languagepack.songhay" translatable="false">Apache-2.0</string>
     <string name="com.vitorhugo.sonicrelay.sonic_relay" translatable="false">MIT</string>
@@ -4227,6 +4251,7 @@
     <string name="com.sponsorcut" translatable="false">GPL-3.0-or-later</string>
     <string name="de.spoolmaker.android" translatable="false">GPL-3.0-or-later</string>
     <string name="eu.sportwetter.app" translatable="false">MPL-2.0</string>
+    <string name="dev.sumanth.spd" translatable="false">MIT</string>
     <string name="com.rohit2810.spotit" translatable="false">GPL-3.0-only</string>
     <string name="oss.krtirtho.spotube" translatable="false">BSD-4-Clause</string>
     <string name="io.github.jbinder.sprawlrun" translatable="false">MIT</string>
@@ -4279,6 +4304,7 @@
     <string name="cc.polysfaer.stochapop" translatable="false">GPL-3.0-only</string>
     <string name="app.reading.stoic.stoicreading2" translatable="false">GPL-3.0-or-later</string>
     <string name="com.cweb.messenger" translatable="false">GPL-3.0-only</string>
+    <string name="com.squishey.stoolsentry" translatable="false">GPL-3.0-only</string>
     <string name="com.stopptanz.app" translatable="false">GPL-3.0-or-later</string>
     <string name="com.github.muellerma.stopwatch" translatable="false">Apache-2.0</string>
     <string name="com.likhithpraveenk.storii" translatable="false">GPL-3.0-or-later</string>
@@ -4291,6 +4317,7 @@
     <string name="com.streamplayer.app" translatable="false">MIT</string>
     <string name="de.westnordost.streetcomplete" translatable="false">GPL-3.0-only</string>
     <string name="org.stridetasks.stride" translatable="false">AGPL-3.0-or-later</string>
+    <string name="app.stringlings.fdroid" translatable="false">GPL-3.0-or-later</string>
     <string name="io.github.yawnoc.strokeinput" translatable="false">GPL-3.0-only</string>
     <string name="org.strongswan.android" translatable="false">GPL-2.0-or-later</string>
     <string name="org.bitanon.studfinder" translatable="false">Apache-2.0</string>
@@ -4329,10 +4356,10 @@
     <string name="com.forrestguice.suntimeswidget" translatable="false">GPL-3.0-or-later</string>
     <string name="com.forrestguice.suntimescalendars" translatable="false">GPL-3.0-or-later</string>
     <string name="org.unifiedpush.distributor.sunup" translatable="false">Apache-2.0</string>
+    <string name="com.supernova.launcher" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.superproductivity.superproductivity" translatable="false">MIT</string>
     <string name="com.serwylo.retrowars" translatable="false">GPL-3.0-only</string>
     <string name="superfreeze.tool.android" translatable="false">GPL-3.0-or-later</string>
-    <string name="com.supernova.launcher" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.supershopaholic" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.freetime.ssmpc" translatable="false">Apache-2.0</string>
     <string name="com.brahmadeo.supertonic.tts" translatable="false">GPL-3.0-only</string>
@@ -4453,6 +4480,7 @@
     <string name="com.corphish.quicktools" translatable="false">Apache-2.0</string>
     <string name="com.mileskrell.texttorch" translatable="false">GPL-3.0-or-later</string>
     <string name="dev.serge.textlog" translatable="false">AGPL-3.0-only</string>
+    <string name="app.texto.sms" translatable="false">GPL-3.0-only</string>
     <string name="io.github.karino2.texttl" translatable="false">MIT</string>
     <string name="com.rama.teyin" translatable="false">GPL-3.0-or-later</string>
     <string name="io.github.denis201git.tgspyglass" translatable="false">GPL-3.0-only</string>
@@ -4469,6 +4497,7 @@
     <string name="com.maze_squirrel" translatable="false">GPL-2.0-only</string>
     <string name="com.hugo.theuniversedecides" translatable="false">MIT</string>
     <string name="de.salomax.muzei.thevergewallpapers" translatable="false">GPL-3.0-only</string>
+    <string name="de.thenfold.android" translatable="false">GPL-3.0-only</string>
     <string name="org.therapiefinder" translatable="false">GPL-3.0-or-later</string>
     <string name="com.southerntemp.thermocouples" translatable="false">MIT</string>
     <string name="ru.wohlsoft.thextech.fdroid" translatable="false">GPL-3.0-or-later</string>
@@ -4682,6 +4711,7 @@
     <string name="io.github.zk_haunt.twistcubee" translatable="false">MIT</string>
     <string name="eu.auct.twitter2nitter" translatable="false">GPL-3.0-only</string>
     <string name="com.rama.txori" translatable="false">GPL-3.0-or-later</string>
+    <string name="run.txtshr.txtshr" translatable="false">AGPL-3.0-or-later</string>
     <string name="com.typeassist.app" translatable="false">GPL-3.0-only</string>
     <string name="seamain.org.typhoonEye" translatable="false">Apache-2.0</string>
     <string name="com.rama.tui" translatable="false">GPL-3.0-or-later</string>
@@ -4722,6 +4752,7 @@
     <string name="de.kromke.andreas.unpopmusicplayerfree" translatable="false">GPL-3.0-only</string>
     <string name="com.kepat.unscopemydata" translatable="false">GPL-3.0-only</string>
     <string name="io.horizontalsystems.bankwallet" translatable="false">MIT</string>
+    <string name="com.deelabs.untisplus" translatable="false">GPL-3.0-only</string>
     <string name="me.zhanghai.android.untracker" translatable="false">Apache-2.0</string>
     <string name="app.fedilab.nitterizeme" translatable="false">GPL-3.0-only</string>
     <string name="app.fedilab.nitterizemelite" translatable="false">GPL-3.0-only</string>
@@ -5105,6 +5136,7 @@
     <string name="com.zaelio.app" translatable="false">MIT</string>
     <string name="io.github.glaside.zahlenschatzjagd" translatable="false">GPL-3.0-or-later</string>
     <string name="com.gimranov.zandy.app" translatable="false">AGPL-3.0-or-later</string>
+    <string name="nl.pe1mew.zangbundel.app" translatable="false">Apache-2.0</string>
     <string name="io.github.iverlein.zanshin" translatable="false">MPL-2.0</string>
     <string name="de.christinecoenen.code.zapp" translatable="false">MIT</string>
     <string name="dev.hloth.zaragoza_tarjeta_bus" translatable="false">MIT</string>
