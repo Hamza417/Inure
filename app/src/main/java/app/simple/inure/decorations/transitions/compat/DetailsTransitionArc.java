@@ -1,6 +1,7 @@
 package app.simple.inure.decorations.transitions.compat;
 
 import android.content.Context;
+import android.graphics.Path;
 import android.transition.ArcMotion;
 import android.transition.ChangeBounds;
 import android.transition.ChangeImageTransform;
@@ -8,6 +9,7 @@ import android.transition.ChangeTransform;
 import android.transition.TransitionSet;
 import android.util.AttributeSet;
 
+import androidx.annotation.NonNull;
 import androidx.interpolator.view.animation.LinearOutSlowInInterpolator;
 
 /**
@@ -56,10 +58,7 @@ public class DetailsTransitionArc extends TransitionSet {
          * Arc motion will set a curve on the objects's
          * motion when the view is transitioning.
          */
-        ArcMotion arcMotion = new ArcMotion();
-        arcMotion.setMaximumAngle(maximumAngle);
-        arcMotion.setMinimumHorizontalAngle(minimumHorizontalAngle);
-        arcMotion.setMinimumVerticalAngle(minimumVerticalAngle);
+        ArcMotion arcMotion = createArcMotion();
         
         /*
          * Makes sure things go smoothly
@@ -79,5 +78,28 @@ public class DetailsTransitionArc extends TransitionSet {
                 .setDuration(duration)
                 .setInterpolator(new LinearOutSlowInInterpolator())
                 .setPathMotion(arcMotion);
+    }
+    
+    @NonNull
+    private ArcMotion createArcMotion() {
+        ArcMotion arcMotion = new ArcMotion() {
+            @NonNull
+            @Override
+            public Path getPath(float startX, float startY, float endX, float endY) {
+                if (startX == endX && startY == endY) {
+                    Path path = new Path();
+                    path.moveTo(startX, startY);
+                    path.lineTo(startX, startY + 0.01f);
+                    return path;
+                }
+                return super.getPath(startX, startY, endX, endY);
+            }
+        };
+        
+        arcMotion.setMaximumAngle(maximumAngle);
+        arcMotion.setMinimumHorizontalAngle(minimumHorizontalAngle);
+        arcMotion.setMinimumVerticalAngle(minimumVerticalAngle);
+        
+        return arcMotion;
     }
 }

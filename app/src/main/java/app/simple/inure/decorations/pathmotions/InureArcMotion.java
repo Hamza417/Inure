@@ -32,6 +32,11 @@ public final class InureArcMotion extends PathMotion {
         Path path = new Path();
         path.moveTo(startX, startY);
         
+        if (startX == endX && startY == endY) {
+            path.lineTo(startX, startY + 0.01f);
+            return path;
+        }
+        
         PointF controlPoint = getControlPoint(startX, startY, endX, endY);
         path.quadTo(controlPoint.x, controlPoint.y, endX, endY);
         path.offset(0, 0);

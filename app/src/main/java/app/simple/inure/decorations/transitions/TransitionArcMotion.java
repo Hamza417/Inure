@@ -5,6 +5,7 @@ import android.content.res.TypedArray;
 import android.graphics.Path;
 import android.util.AttributeSet;
 
+import androidx.annotation.NonNull;
 import androidx.transition.PathMotion;
 import app.simple.inure.R;
 
@@ -23,9 +24,16 @@ public class TransitionArcMotion extends PathMotion {
         a.recycle();
     }
     
+    @NonNull
     @Override
     public Path getPath(float startX, float startY, float endX, float endY) {
         Path arcPath = new Path();
+        
+        if (startX == endX && startY == endY) {
+            arcPath.moveTo(startX, startY);
+            arcPath.lineTo(startX, startY + 0.01f);
+            return arcPath;
+        }
         
         float midX = startX + ((endX - startX) / 2);
         float midY = startY + ((endY - startY) / 2);

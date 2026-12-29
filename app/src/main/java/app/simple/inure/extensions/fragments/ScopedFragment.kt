@@ -1,3 +1,5 @@
+@file:Suppress("UsePropertyAccessSyntax")
+
 package app.simple.inure.extensions.fragments
 
 import android.app.Application
@@ -6,6 +8,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.Path
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -269,7 +272,17 @@ abstract class ScopedFragment : Fragment(), SharedPreferences.OnSharedPreference
                         setDuration(duration)
                         setAllContainerColors(Color.TRANSPARENT)
                         scrimColor = Color.TRANSPARENT
-                        setPathMotion(ArcMotion().apply {
+                        setPathMotion(object : ArcMotion() {
+                            override fun getPath(startX: Float, startY: Float, endX: Float, endY: Float): Path {
+                                if (startX == endX && startY == endY) {
+                                    val path = Path()
+                                    path.moveTo(startX, startY)
+                                    path.lineTo(startX, startY + 0.01f)
+                                    return path
+                                }
+                                return super.getPath(startX, startY, endX, endY)
+                            }
+                        }.apply {
                             maximumAngle = this.maximumAngle
                             minimumHorizontalAngle = this.minimumHorizontalAngle
                             minimumVerticalAngle = this.minimumVerticalAngle
@@ -280,7 +293,17 @@ abstract class ScopedFragment : Fragment(), SharedPreferences.OnSharedPreference
                         setDuration(duration)
                         setAllContainerColors(Color.TRANSPARENT)
                         scrimColor = Color.TRANSPARENT
-                        setPathMotion(ArcMotion().apply {
+                        setPathMotion(object : ArcMotion() {
+                            override fun getPath(startX: Float, startY: Float, endX: Float, endY: Float): Path {
+                                if (startX == endX && startY == endY) {
+                                    val path = Path()
+                                    path.moveTo(startX, startY)
+                                    path.lineTo(startX, startY + 0.01f)
+                                    return path
+                                }
+                                return super.getPath(startX, startY, endX, endY)
+                            }
+                        }.apply {
                             maximumAngle = this.maximumAngle
                             minimumHorizontalAngle = this.minimumHorizontalAngle
                             minimumVerticalAngle = this.minimumVerticalAngle
@@ -293,14 +316,36 @@ abstract class ScopedFragment : Fragment(), SharedPreferences.OnSharedPreference
                         setDuration(duration)
                         setAllContainerColors(Color.TRANSPARENT)
                         scrimColor = Color.TRANSPARENT
-                        setPathMotion(MaterialArcMotion())
+                        setPathMotion(object : androidx.transition.PathMotion() {
+                            val materialArcMotion = MaterialArcMotion()
+                            override fun getPath(startX: Float, startY: Float, endX: Float, endY: Float): Path {
+                                if (startX == endX && startY == endY) {
+                                    val path = Path()
+                                    path.moveTo(startX, startY)
+                                    path.lineTo(startX, startY + 0.01f)
+                                    return path
+                                }
+                                return materialArcMotion.getPath(startX, startY, endX, endY)
+                            }
+                        })
                         isElevationShadowEnabled = false
                     }
                     sharedElementReturnTransition = MaterialContainerTransform().apply {
                         setDuration(duration)
                         setAllContainerColors(Color.TRANSPARENT)
                         scrimColor = Color.TRANSPARENT
-                        setPathMotion(MaterialArcMotion())
+                        setPathMotion(object : androidx.transition.PathMotion() {
+                            val materialArcMotion = MaterialArcMotion()
+                            override fun getPath(startX: Float, startY: Float, endX: Float, endY: Float): Path {
+                                if (startX == endX && startY == endY) {
+                                    val path = Path()
+                                    path.moveTo(startX, startY)
+                                    path.lineTo(startX, startY + 0.01f)
+                                    return path
+                                }
+                                return materialArcMotion.getPath(startX, startY, endX, endY)
+                            }
+                        })
                         isElevationShadowEnabled = false
                     }
                 }
