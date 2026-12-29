@@ -563,14 +563,14 @@ class AppInfo : ScopedFragment() {
                                     openFragmentArc(Preferences.newInstance(), icon, Preferences.TAG)
                                 } else {
                                     runCatching {
-                                        requirePackageManager().queryIntentActivities(Intent(Intent.ACTION_APPLICATION_PREFERENCES), 0)
-                                            .forEach {
-                                                if (it.activityInfo.packageName == packageInfo.packageName) {
-                                                    startActivity(Intent(Intent.ACTION_APPLICATION_PREFERENCES).apply {
-                                                        setClassName(packageInfo.packageName, it.activityInfo.name)
-                                                    })
-                                                }
+                                        for (it in requirePackageManager().queryIntentActivities(Intent(Intent.ACTION_APPLICATION_PREFERENCES), 0)) {
+                                            if (it.activityInfo.packageName == packageInfo.packageName) {
+                                                startActivity(Intent(Intent.ACTION_APPLICATION_PREFERENCES).apply {
+                                                    setClassName(packageInfo.packageName, it.activityInfo.name)
+                                                })
+                                                break
                                             }
+                                        }
                                     }.onFailure {
                                         showWarning(it.message ?: getString(R.string.error), goBack = false)
                                     }
@@ -581,15 +581,15 @@ class AppInfo : ScopedFragment() {
                         R.string.search -> {
                             childFragmentManager.showSearchBox { query ->
                                 runCatching {
-                                    requirePackageManager().queryIntentActivities(Intent(Intent.ACTION_SEARCH), 0)
-                                        .forEach {
-                                            if (it.activityInfo.packageName == packageInfo.packageName) {
-                                                startActivity(Intent(Intent.ACTION_SEARCH).apply {
-                                                    setClassName(packageInfo.packageName, it.activityInfo.name)
-                                                    putExtra(SearchManager.QUERY, query)
-                                                })
-                                            }
+                                    for (it in requirePackageManager().queryIntentActivities(Intent(Intent.ACTION_SEARCH), 0)) {
+                                        if (it.activityInfo.packageName == packageInfo.packageName) {
+                                            startActivity(Intent(Intent.ACTION_SEARCH).apply {
+                                                setClassName(packageInfo.packageName, it.activityInfo.name)
+                                                putExtra(SearchManager.QUERY, query)
+                                            })
+                                            break
                                         }
+                                    }
                                 }.onFailure {
                                     showWarning(it.message ?: getString(R.string.error), goBack = false)
                                 }

@@ -149,10 +149,11 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
                 packageManager.queryIntentActivities(Intent().apply {
                     action = Intent.ACTION_APPLICATION_PREFERENCES
                 }, 0).let { resolveInfos ->
-                    resolveInfos.forEach {
+                    for (it in resolveInfos) {
                         if (it.activityInfo.packageName == packageInfo.packageName) {
                             if (it.activityInfo.exported) {
                                 list.add(Pair(R.drawable.ic_settings, R.string.preferences))
+                                break
                             }
                         }
                     }
