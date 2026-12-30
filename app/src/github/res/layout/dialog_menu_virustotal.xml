@@ -113,6 +113,20 @@
             android:layout_margin="@dimen/dialog_padding" />
 
         <app.simple.inure.decorations.ripple.DynamicRippleTextView
+            android:id="@+id/dialog_scan_split_apks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:padding="@dimen/dialog_padding"
+            android:text="@string/scan_split_apks"
+            android:textSize="@dimen/info_text_small"
+            app:appFontStyle="bold"
+            app:drawableEndCompat="@drawable/ic_search"
+            app:drawableTintStyle="accent"
+            app:textColorStyle="primary" />
+
+        <app.simple.inure.decorations.ripple.DynamicRippleTextView
             android:id="@+id/dialog_open_apps_settings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

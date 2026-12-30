@@ -15,6 +15,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
+import kotlin.time.Duration.Companion.milliseconds
 
 class VirusTotalClient(private val apiKey: String) {
 
@@ -58,7 +59,7 @@ class VirusTotalClient(private val apiKey: String) {
             val response = client.newCall(request).execute()
             response.use {
                 if (it.isSuccessful) {
-                    it.body.string()?.let { json -> JSONObject(json) }
+                    it.body.string().let { json -> JSONObject(json) }
                 } else null
             }
         } catch (e: Exception) {
@@ -90,7 +91,7 @@ class VirusTotalClient(private val apiKey: String) {
                             close()
                             return@callbackFlow
                         }
-                        val json = it.body.string()?.let { body -> JSONObject(body) }
+                        val json = it.body.string().let { body -> JSONObject(body) }
                         uploadEndpoint = json?.getString("data")
                             ?: run {
                                 trySend(VirusTotalResult.Error("Upload URL missing in response"))
@@ -133,7 +134,7 @@ class VirusTotalClient(private val apiKey: String) {
 
             val uploadResponse = client.newCall(uploadRequest).execute()
             uploadResponse.use {
-                val json = it.body.string()?.let { body -> JSONObject(body) }
+                val json = it.body.string().let { body -> JSONObject(body) }
                 if (json != null) {
                     trySend(VirusTotalResult.Uploaded(json))
                 } else {
@@ -171,6 +172,7 @@ class VirusTotalClient(private val apiKey: String) {
                 val response = client.newCall(request).execute()
                 response.use {
                     val body = it.body.string()
+                    @Suppress("SENSELESS_COMPARISON")
                     if (it.isSuccessful && body != null) {
                         val json = JSONObject(body)
                         val status = json.getJSONObject("data")
@@ -187,7 +189,8 @@ class VirusTotalClient(private val apiKey: String) {
             } catch (e: Exception) {
                 trySend(VirusTotalResult.Error("Polling error: ${e.message}"))
             }
-            delay(POLLING_INTERVAL)
+
+            delay(POLLING_INTERVAL.milliseconds)
         }
         trySend(VirusTotalResult.Error("Timeout waiting for analysis to complete."))
         close()

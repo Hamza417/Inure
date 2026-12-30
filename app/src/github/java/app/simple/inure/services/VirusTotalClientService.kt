@@ -127,7 +127,7 @@ class VirusTotalClientService : Service() {
         }
     }
 
-    fun scanFile(packageInfo: PackageInfo) {
+    fun scanFile(packageInfo: PackageInfo, forceSplitApks: Boolean = false) {
         Log.d(TAG, lastPackageName)
         if (isScanning && packageInfo.packageName == lastPackageName) {
             Log.w(TAG, "Already scanning")
@@ -188,20 +188,27 @@ class VirusTotalClientService : Service() {
                 var baseApkFound = false
                 var errorOccurred = false
 
-                // Check if the base APK hash is known (this avoids zip generation for common apps)
-                VirusTotalClient.getInstance().onlyScanFile(baseApkPath).collect { response ->
-                    if (response is VirusTotalResult.Error) errorOccurred = true
-                    if (response is VirusTotalResult.Success) baseApkFound = true
-                    handleResponseCollect(response, true)
-                }
-
-                // If base APK is unknown, generate the .apks zip and check that.
-                // This avoids uploading full split bundles.
-                if (!baseApkFound && !errorOccurred) {
+                if (forceSplitApks) {
                     val targetFile = getTargetFileForScan(packageInfo)
-
                     VirusTotalClient.getInstance().onlyScanFile(targetFile.absolutePath).collect { response ->
                         handleResponseCollect(response, false)
+                    }
+                } else {
+                    // Check if the base APK hash is known (this avoids zip generation for common apps)
+                    VirusTotalClient.getInstance().onlyScanFile(baseApkPath).collect { response ->
+                        if (response is VirusTotalResult.Error) errorOccurred = true
+                        if (response is VirusTotalResult.Success) baseApkFound = true
+                        handleResponseCollect(response, true)
+                    }
+
+                    // If base APK is unknown, generate the .apks zip and check that.
+                    // This avoids uploading full split bundles.
+                    if (!baseApkFound && !errorOccurred) {
+                        val targetFile = getTargetFileForScan(packageInfo)
+
+                        VirusTotalClient.getInstance().onlyScanFile(targetFile.absolutePath).collect { response ->
+                            handleResponseCollect(response, false)
+                        }
                     }
                 }
             } catch (e: Exception) {

@@ -26,6 +26,7 @@ import app.simple.inure.decorations.views.WaveFillImageView
 import app.simple.inure.dialogs.virustotal.ShouldUpload
 import app.simple.inure.dialogs.virustotal.ShouldUpload.Companion.showShouldUpload
 import app.simple.inure.dialogs.virustotal.VirusTotalAnalysisResult.Companion.showAnalysisResult
+import app.simple.inure.dialogs.virustotal.VirusTotalMenu
 import app.simple.inure.dialogs.virustotal.VirusTotalMenu.Companion.showVirusTotalMenu
 import app.simple.inure.extensions.fragments.ScopedFragment
 import app.simple.inure.preferences.AppearancePreferences
@@ -74,11 +75,16 @@ class VirusTotal : ScopedFragment() {
         shield.setUnfilledColor(ThemeManager.theme.switchViewTheme.switchOffColor)
         shield.setWaveColor(AppearancePreferences.getAccentColor())
 
-        handleVisibility(
-                shield, status, visible = requireArguments().getBoolean(SHIELD_VISIBILITY, true))
+        handleVisibility(shield, status, visible = requireArguments().getBoolean(SHIELD_VISIBILITY, true))
 
         options.setOnClickListener {
-            childFragmentManager.showVirusTotalMenu()
+            childFragmentManager.showVirusTotalMenu(packageInfo)
+                .setVirusTotalMenuListener(object : VirusTotalMenu.VirusTotalMenuListener {
+                    override fun onScanSplitApksClicked() {
+                        resetUIForScan()
+                        virusTotalClientService?.scanFile(packageInfo, forceSplitApks = true)
+                    }
+                })
         }
 
         serviceConnection = createServiceConnection()
@@ -91,6 +97,14 @@ class VirusTotal : ScopedFragment() {
                 setLoaderType()
             }
         }
+    }
+
+    private fun resetUIForScan() {
+        animateAlpha(shield, status, alpha = 1F)
+        requireArguments().putBoolean(SHIELD_VISIBILITY, true)
+        status.text = getString(R.string.checking_hash)
+        shield.setFillPercent(10F)
+        recyclerView.adapter = null
     }
 
     private fun setLoaderType() {
@@ -228,6 +242,10 @@ class VirusTotal : ScopedFragment() {
                         .setOnShouldUploadListener(object : ShouldUpload.Companion.ShouldUploadListener {
                             override fun onYes() {
                                 virusTotalClientService?.startUpload(packageInfo)
+                            }
+
+                            override fun onUploadBaseApk() {
+                                virusTotalClientService?.startUpload(packageInfo, uploadBaseApkOnly = true)
                             }
 
                             override fun onClose() {
