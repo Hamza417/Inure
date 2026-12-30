@@ -144,10 +144,7 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val targetFile = getTargetFileForScan(packageInfo)
-                val targetFileAbsolutePath = targetFile.absolutePath
-
-                VirusTotalClient.getInstance().onlyScanFile(targetFileAbsolutePath).collect { response ->
+                val handleResponseCollect: suspend (VirusTotalResult, Boolean) -> Unit = { response, ignoreNotFound ->
                     when (response) {
                         is VirusTotalResult.Error -> {
                             _failedFlow.emit(response)
@@ -164,14 +161,16 @@ class VirusTotalClientService : Service() {
                             }
                         }
                         is VirusTotalResult.Progress -> {
-                            _progressFlow.emit(response)
-                            withContext(Dispatchers.Main) {
-                                notificationBuilder.setContentText(response.status)
-                                    .setProgress(0, 0, false)
-                                notification = notificationBuilder.build()
-                                if (ActivityCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS)
-                                        == PackageManager.PERMISSION_GRANTED) {
-                                    notificationManager.notify(NOTIFICATION_ID, notification)
+                            if (!ignoreNotFound || response.progressCode != VirusTotalResult.Progress.HASH_NOT_FOUND) {
+                                _progressFlow.emit(response)
+                                withContext(Dispatchers.Main) {
+                                    notificationBuilder.setContentText(response.status)
+                                        .setProgress(0, 0, false)
+                                    notification = notificationBuilder.build()
+                                    if (ActivityCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS)
+                                            == PackageManager.PERMISSION_GRANTED) {
+                                        notificationManager.notify(NOTIFICATION_ID, notification)
+                                    }
                                 }
                             }
                         }
@@ -182,6 +181,27 @@ class VirusTotalClientService : Service() {
                         }
                         else -> { /* Ignore other types */
                         }
+                    }
+                }
+
+                val baseApkPath = packageInfo.safeApplicationInfo.sourceDir ?: throw NullPointerException("sourceDir is null")
+                var baseApkFound = false
+                var errorOccurred = false
+
+                // Check if the base APK hash is known (this avoids zip generation for common apps)
+                VirusTotalClient.getInstance().onlyScanFile(baseApkPath).collect { response ->
+                    if (response is VirusTotalResult.Error) errorOccurred = true
+                    if (response is VirusTotalResult.Success) baseApkFound = true
+                    handleResponseCollect(response, true)
+                }
+
+                // If base APK is unknown, generate the .apks zip and check that.
+                // This avoids uploading full split bundles.
+                if (!baseApkFound && !errorOccurred) {
+                    val targetFile = getTargetFileForScan(packageInfo)
+
+                    VirusTotalClient.getInstance().onlyScanFile(targetFile.absolutePath).collect { response ->
+                        handleResponseCollect(response, false)
                     }
                 }
             } catch (e: Exception) {
@@ -204,7 +224,7 @@ class VirusTotalClientService : Service() {
         }
     }
 
-    fun startUpload(packageInfo: PackageInfo) {
+    fun startUpload(packageInfo: PackageInfo, uploadBaseApkOnly: Boolean = false) {
         Log.d(TAG, lastPackageName)
         if (isScanning && packageInfo.packageName == lastPackageName) {
             Log.w(TAG, "Already scanning")
@@ -221,7 +241,12 @@ class VirusTotalClientService : Service() {
             }
 
             try {
-                val targetFile = getTargetFileForScan(packageInfo)
+                val targetFile = if (uploadBaseApkOnly) {
+                    File(packageInfo.safeApplicationInfo.sourceDir ?: throw NullPointerException("sourceDir is null"))
+                } else {
+                    getTargetFileForScan(packageInfo)
+                }
+
                 val targetFileAbsolutePath = targetFile.absolutePath
 
                 VirusTotalClient.getInstance().scanFile(targetFileAbsolutePath).collect { response ->

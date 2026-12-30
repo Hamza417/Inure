@@ -34,6 +34,19 @@
             app:appFontStyle="bold"
             app:textColorStyle="accent" />
 
+        <app.simple.inure.decorations.ripple.DynamicRippleTextView
+            android:id="@+id/upload_base_apk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/dialog_padding"
+            android:padding="@dimen/button_padding"
+            android:text="@string/upload_base_apk_instead"
+            android:textSize="@dimen/info_text_small"
+            app:appFontStyle="bold"
+            app:textColorStyle="secondary" />
+
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -19,6 +19,7 @@ class ShouldUpload : ScopedBottomSheetFragment() {
 
     private lateinit var text: TypeFaceTextView
     private lateinit var data: TypeFaceTextView
+    private lateinit var uploadBaseApk: DynamicRippleTextView
     private lateinit var yes: DynamicRippleTextView
     private lateinit var close: DynamicRippleTextView
 
@@ -29,6 +30,7 @@ class ShouldUpload : ScopedBottomSheetFragment() {
 
         text = view.findViewById(R.id.text)
         data = view.findViewById(R.id.data)
+        uploadBaseApk = view.findViewById(R.id.upload_base_apk)
         yes = view.findViewById(R.id.yes)
         close = view.findViewById(R.id.close)
 
@@ -48,7 +50,13 @@ class ShouldUpload : ScopedBottomSheetFragment() {
             } else {
                 packageInfo.safeApplicationInfo.sourceDir.toFile().length()
             }
-            
+
+            if (isSplitApk) {
+                uploadBaseApk.visibility = View.VISIBLE
+            } else {
+                uploadBaseApk.visibility = View.GONE
+            }
+
             data.text = buildString {
                 append(packageInfo.safeApplicationInfo.name)
                 append("(")
@@ -66,12 +74,19 @@ class ShouldUpload : ScopedBottomSheetFragment() {
                 append(")")
             }
         }.getOrElse {
+            uploadBaseApk.visibility = View.GONE
             data.text = buildString {
                 append(packageInfo.safeApplicationInfo.sourceDir.toFile().name)
                 append(" ")
                 append("(")
                 append(packageInfo.safeApplicationInfo.sourceDir.toFile().length().toSize())
                 append(")")
+            }
+        }
+
+        uploadBaseApk.setOnClickListener {
+            shouldUploadListener?.onUploadBaseApk().also {
+                dismiss()
             }
         }
 
@@ -111,6 +126,7 @@ class ShouldUpload : ScopedBottomSheetFragment() {
 
         interface ShouldUploadListener {
             fun onYes()
+            fun onUploadBaseApk()
             fun onClose()
         }
     }

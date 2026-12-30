@@ -774,6 +774,7 @@
     <string name="skin">Skin</string>
     <string name="open_vt_page">Open Scan Report Page</string>
     <string name="upload_file_to_vt">Do you want to upload the file?</string>
+    <string name="upload_base_apk_instead">Upload Base APK Instead</string>
     <string name="get_api_key">Get My API Key</string>
     <string name="scanning_desc">Scanning and analyzing file, this may take a while…</string>
     <string name="disable_animations">Disable Animations</string>
