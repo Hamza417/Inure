@@ -1,0 +1,11 @@
+User Interface:
+• Choose Split or Base APK on VirusTotal on no results.
+• Added "Scan Split APKs" option for manual VirusTotal rescans.
+
+Improvements:
+• Check Base APK first on VirusTotal to reuse reports and cut uploads.
+
+Bug Fixes:
+• Fixed VirusTotal duplicate entry errors.
+• Fixed upload dialog showing Base APK name for Split APKs.
+• Fixed duplicate Preference and Search activity resolutions

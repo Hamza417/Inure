@@ -13,20 +13,31 @@
 </p>
 <br/>
 
-<h2>Build107.3.4</h2>
+<h2>Build107.3.5</h2>
 
 <h4>User Interface</h4>
 
 <ul>
-    <li>Added <b>No Trackers Found</b> info in <b>Trackers</b> panel in <b>Installer</b>.</li>
-    <li>Added <b>Copy</b> button in <b>Manifest</b> in <b>Installer</b>.</li>
-    <li>Added <b>SHA256</b> hash in <b>Information</b> panel for base APK.</li>
+    <li>Added option to chose between uploading Split APKs or the Base APK file on <b>VirusTotal</b>
+        if no scan results are received.
+    </li>
+    <li>Added <b>Scan Split APKs</b> option to manually rescan for Split APKs in <b>VirusTotal</b>.
+    </li>
+</ul>
+
+<h4>Bug Fixes</h4>
+
+<ul>
+    <li>Fixed the <b>Duplicate entry</b> error in <b>VirusTotal</b>.</li>
+    <li>Fixed upload dialog showing base apk name but uploads split APKs on <b>VirusTotal</b>.</li>
+    <li>Fixed multiple resolution of <b>Preference</b> or <b>Search</b> activities for apps.</li>
 </ul>
 
 <h4>Improvements</h4>
 
 <ul>
-    <li>Upload full split apk file in <b>VirusTotal</b> in both <b>Installer</b> and <b>App Page</b>.
+    <li>Always try base apk first on <b>VirusTotal</b> to fetch an already scanned results first to
+        avoid frequent app uploads.
     </li>
 </ul>
 
