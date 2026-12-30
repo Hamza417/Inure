@@ -212,6 +212,7 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
             list.add(Pair(R.drawable.ic_graphics, R.string.graphics))
             list.add(Pair(R.drawable.ic_extras, R.string.extras))
             list.add(Pair(R.drawable.ic_shared_libs, R.string.shared_libs))
+
             if (isInstalled) {
                 if (packageInfo.packageName != "android") { // Android System dex classes are not supported
                     list.add(Pair(R.drawable.ic_code, R.string.dex_classes))
@@ -224,6 +225,8 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
                     list.add(Pair(R.drawable.ic_power_off, R.string.boot))
                 }
             }
+
+            list.add(Pair(R.drawable.ic_link, R.string.deep_links))
 
             if (ConfigurationPreferences.isRootOrShizuku() && isInstalled) {
                 if (isNotThisApp()) {

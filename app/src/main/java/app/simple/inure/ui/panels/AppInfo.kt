@@ -76,6 +76,7 @@ import app.simple.inure.ui.subpanels.TaggedApps
 import app.simple.inure.ui.viewers.Activities
 import app.simple.inure.ui.viewers.Boot
 import app.simple.inure.ui.viewers.Certificate
+import app.simple.inure.ui.viewers.DeepLinks
 import app.simple.inure.ui.viewers.DexClasses
 import app.simple.inure.ui.viewers.Extras
 import app.simple.inure.ui.viewers.Features
@@ -327,6 +328,10 @@ class AppInfo : ScopedFragment() {
 
                         R.string.uses_feature -> {
                             openFragmentArc(Features.newInstance(packageInfo), icon, Features.TAG)
+                        }
+
+                        R.string.deep_links -> {
+                            openFragmentArc(DeepLinks.newInstance(packageInfo), icon, DeepLinks.TAG)
                         }
 
                         R.string.graphics -> {

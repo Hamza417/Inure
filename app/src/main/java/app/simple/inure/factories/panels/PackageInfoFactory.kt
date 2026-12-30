@@ -11,6 +11,7 @@ import app.simple.inure.viewmodels.viewers.AppInformationViewModel
 import app.simple.inure.viewmodels.viewers.BootManagerViewModel
 import app.simple.inure.viewmodels.viewers.BootViewModel
 import app.simple.inure.viewmodels.viewers.CertificatesViewModel
+import app.simple.inure.viewmodels.viewers.DeepLinksViewModel
 import app.simple.inure.viewmodels.viewers.DexDataViewModel
 import app.simple.inure.viewmodels.viewers.ExtrasViewModel
 import app.simple.inure.viewmodels.viewers.GraphicsViewModel
@@ -91,6 +92,9 @@ class PackageInfoFactory(private val packageInfo: PackageInfo, private val keywo
             }
             modelClass.isAssignableFrom(RecentExitsViewModel::class.java) -> {
                 return RecentExitsViewModel(application, packageInfo) as T
+            }
+            modelClass.isAssignableFrom(DeepLinksViewModel::class.java) -> {
+                return DeepLinksViewModel(application, packageInfo) as T
             }
             else -> {
                 throw IllegalArgumentException("Nope!!, Wrong Viewmodel!!")
