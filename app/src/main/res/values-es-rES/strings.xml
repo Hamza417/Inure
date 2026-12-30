@@ -775,6 +775,7 @@
     <string name="skin">Tema</string>
     <string name="open_vt_page">Abrir página de informe de escaneo</string>
     <string name="upload_file_to_vt">¿Quieres subir el archivo?</string>
+    <string name="upload_base_apk_instead">Subir APK base en su lugar</string>
     <string name="get_api_key">Obtener mi clave API</string>
     <string name="scanning_desc">Escaneando y analizando archivos, esto puede tardar un rato…</string>
     <string name="disable_animations">Desactivar animaciones</string>
@@ -800,4 +801,5 @@
     <string name="device_protected_data_dir">Directorio de datos protegidos del dispositivo</string>
     <string name="external_data_dir">Directorio de datos externos</string>
     <string name="recent_exits">Salidas recientes</string>
+    <string name="scan_split_apks">Analizar APK divididos</string>
 </resources>
