@@ -801,4 +801,6 @@
     <string name="external_data_dir">External Data Directory</string>
     <string name="recent_exits">Recent Exits</string>
     <string name="scan_split_apks">Scan Split APKs</string>
+    <string name="deep_links">Deep Links</string>
+    <string name="no_deep_links">No Deep Links Found</string>
 </resources>
